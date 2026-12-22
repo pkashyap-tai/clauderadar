@@ -95,6 +95,14 @@
      "evidence_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
      "open_weights": true,
      "changed": "2026-12-22"
+    },
+    {
+     "model": "Kimi K3.2 Flash",
+     "maker": "Moonshot AI",
+     "why": "$0.30 in and $1.20 out per million tokens, cached input $0.006, 1M context. API access and open weights are promised in the coming weeks, not here yet.",
+     "evidence_url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+     "open_weights": false,
+     "changed": "2026-12-22"
     }
    ]
   },
