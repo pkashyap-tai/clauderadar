@@ -110,7 +110,7 @@ Without a profile, fit scores 1 for every item, so ranking rests on the other th
 - Pages allows a 1 GB site. At an assumed 50 KB a day the radar adds about 18 MB a year.
 
 ## 9. Constraints and risks
-- The environment allows a limited set of sites. Hugging Face, arXiv and Hacker News were refused when tested on 2026-12-22. Each source is tested before it is enabled.
+- The environment allows a limited set of sites. The owner allowed Hugging Face, arXiv and Hacker News on 2026-12-22, and all three then responded. Other sites stay blocked until allowed; each source is tested before it is enabled.
 - Claude Duet's public pages do not document pushing to a repo, so the runner is a Claude Code scheduled task.
 - The repo is empty. `main` must be created, and confirmed as the default branch, before the first run.
 - An unattended job writes to `main`. The path check and validation limit the damage; git history allows a revert.
