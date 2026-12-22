@@ -21,6 +21,10 @@ class Parse(unittest.TestCase):
         got = parse("feed", ATOM, SRC)[0]
         self.assertEqual((got["title"], got["url"]), ("Paper one", "https://arxiv.org/abs/2612.00001v1"))
 
+    def test_atom_content_is_used_when_there_is_no_summary(self):
+        body = ATOM.replace(b"<summary>S</summary>", b"<content>Notes</content>")
+        self.assertEqual(parse("feed", body, SRC)[0]["summary"], "Notes")
+
     def test_hugging_face(self):
         papers = json.dumps([{"paper": {"id": "2612.1", "title": "T", "summary": "S", "upvotes": 4,
                                         "publishedAt": "2026-12-21T00:00:00.000Z"}}]).encode()

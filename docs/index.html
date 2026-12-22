@@ -178,7 +178,7 @@ function plot(items) {
   const slots = Object.keys(D.slots), names = { models: "Models", agents: "Agents", context: "Context", cloud: "Cloud", tools: "Tools", architecture: "Architecture", operations: "Operations", security: "Boundaries", industry: "Industry" }, short = slots.map(s => names[s] || s);
   const C = 200, R = [45, 82, 117, 150], step = 2 * Math.PI / slots.length, at = (r, a) => [C + r * Math.sin(a), C - r * Math.cos(a)];
   const seen = {};
-  const svg = h("svg", { viewBox: "0 0 400 400", role: "group", "aria-label": "Today's items by topic and verdict" },
+  const svg = h("svg", { viewBox: "-20 0 440 400", role: "group", "aria-label": "Today's items by topic and verdict" },
     R.map(r => h("circle", { cx: C, cy: C, r, fill: "none", stroke: "var(--line)", "stroke-width": 1.5 })),
     slots.map((s, n) => { const [x, y] = at(R[3], n * step); return h("line", { x1: C, y1: C, x2: x, y2: y, stroke: "var(--line)" }); }),
     slots.map((s, n) => { const [x, y] = at(174, (n + .5) * step); return h("text", { x, y: y + 4, "text-anchor": "middle", "font-size": 13, fill: "var(--soft)" }, short[n]); }));

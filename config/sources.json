@@ -401,6 +401,87 @@
    "limit": 2,
    "days": 4,
    "prefix": "bedrock-agentcore"
+  },
+  {
+   "id": "kubernetes-blog",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://kubernetes.io/feed.xml",
+   "limit": 6,
+   "days": 14,
+   "prefix": "[Kubernetes]"
+  },
+  {
+   "id": "cncf",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://www.cncf.io/feed/",
+   "limit": 8,
+   "days": 5,
+   "prefix": "[CNCF]"
+  },
+  {
+   "id": "gke-notes",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://docs.cloud.google.com/feeds/kubernetes-engine-release-notes.xml",
+   "limit": 5,
+   "days": 7,
+   "prefix": "[GKE]"
+  },
+  {
+   "id": "gcp-notes",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://docs.cloud.google.com/feeds/gcp-release-notes.xml",
+   "limit": 5,
+   "days": 3,
+   "prefix": "[Google Cloud]"
+  },
+  {
+   "id": "gcp-blog",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://cloudblog.withgoogle.com/rss/",
+   "limit": 10,
+   "days": 4,
+   "prefix": "[Google Cloud]"
+  },
+  {
+   "id": "azure-blog",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://azure.microsoft.com/en-us/blog/feed/",
+   "limit": 8,
+   "days": 7,
+   "prefix": "[Azure]"
+  },
+  {
+   "id": "azure-foundry",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://devblogs.microsoft.com/foundry/feed/",
+   "limit": 8,
+   "days": 7,
+   "prefix": "[Azure]"
+  },
+  {
+   "id": "eks-docs",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://docs.aws.amazon.com/eks/latest/userguide/doc-history.rss",
+   "limit": 5,
+   "days": 10,
+   "prefix": "[AWS EKS]"
+  },
+  {
+   "id": "bedrock-docs",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug.rss",
+   "limit": 5,
+   "days": 7,
+   "prefix": "[AWS Bedrock]"
   }
  ]
 }

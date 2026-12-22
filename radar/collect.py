@@ -43,7 +43,7 @@ def _feed(body):
                 found.setdefault(name, child.text or "")
         yield {"title": plain(found.get("title"), 200), "url": link,
                "published": _when(found.get("pubDate") or found.get("published") or found.get("updated")),
-               "summary": plain(found.get("description") or found.get("summary"))}
+               "summary": plain(found.get("description") or found.get("summary") or found.get("content"))}
 
 
 def _hf_papers(body):

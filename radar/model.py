@@ -28,6 +28,8 @@ MAX_PAPERS = 3
 _TRACKING = re.compile(r"^(utm_.*|ref|ref_src|fbclid|gclid|mc_[ce]id)$", re.I)
 _PAPER = re.compile(r"^/(?:abs|pdf|html|papers)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?$")
 
+_DATED = re.compile(r"^[A-Z][a-z]+_\d{1,2}_\d{4}$")
+
 
 def is_https(url):
     if not isinstance(url, str) or re.search(r"[\s\x00-\x1f\"'<>\\]", url):
@@ -48,4 +50,6 @@ def canonical_url(url):
     if host in ("arxiv.org", "export.arxiv.org", "huggingface.co") and paper:
         return f"https://arxiv.org/abs/{paper.group(1)}"
     query = urlencode([(k, v) for k, v in parse_qsl(parts.query) if not _TRACKING.match(k)])
-    return f"https://{host}{path}" + (f"?{query}" if query else "")
+    # Release notes put every date on one page, so a dated anchor is its own story.
+    dated = f"#{parts.fragment}" if _DATED.match(parts.fragment) else ""
+    return f"https://{host}{path}" + (f"?{query}" if query else "") + dated

@@ -33,6 +33,11 @@ class CanonicalUrl(unittest.TestCase):
         self.assertEqual(canonical_url("https://WWW.Example.com/a/?utm_source=x&b=1#top"),
                          "https://example.com/a?b=1")
 
+    def test_each_dated_release_note_is_its_own_story(self):
+        page = "https://docs.cloud.google.com/release-notes"
+        self.assertNotEqual(canonical_url(page + "#December_16_2026"), canonical_url(page + "#December_21_2026"))
+        self.assertEqual(canonical_url(page + "#top"), page)
+
     def test_arxiv_versions_and_hf_paper_pages_are_the_same_paper(self):
         want = "https://arxiv.org/abs/2612.34628"
         for url in ("https://arxiv.org/abs/2612.34628v2", "https://arxiv.org/pdf/2612.34628",

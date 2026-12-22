@@ -54,6 +54,8 @@ def cmd_collect(args):
     write(WORK / "log.json", log)
     for row in result["candidates"]:
         print(f"[{row['slot']}] {row['title']} | {row.get('signal', '')} | {row['url']}")
+        if row["source"].endswith("-notes"):  # these feeds use the date as the title
+            print(f"    {row['summary'][:400]}")
     print(f"\n{len(result['candidates'])} candidates, {len(sources)} sources, failed: {result['failures']}")
 
 
