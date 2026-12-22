@@ -146,6 +146,46 @@
    "url": "https://hacker-news.firebaseio.com/v0/beststories.json",
    "limit": 60,
    "days": 3
+  },
+  {
+   "id": "openai-news",
+   "slot": "models",
+   "kind": "feed",
+   "url": "https://openai.com/news/rss.xml",
+   "limit": 12,
+   "days": 4
+  },
+  {
+   "id": "github-blog",
+   "slot": "tools",
+   "kind": "feed",
+   "url": "https://blog.github.com/feed/",
+   "limit": 12,
+   "days": 4
+  },
+  {
+   "id": "aws-security",
+   "slot": "security",
+   "kind": "feed",
+   "url": "https://aws.amazon.com/security/security-bulletins/rss/feed/",
+   "limit": 12,
+   "days": 7
+  },
+  {
+   "id": "aws-architecture",
+   "slot": "architecture",
+   "kind": "feed",
+   "url": "https://aws.amazon.com/blogs/architecture/feed/",
+   "limit": 12,
+   "days": 4
+  },
+  {
+   "id": "aws-ml",
+   "slot": "operations",
+   "kind": "feed",
+   "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+   "limit": 12,
+   "days": 4
   }
  ]
 }
