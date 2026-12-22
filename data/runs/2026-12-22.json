@@ -1,0 +1,283 @@
+{
+ "https://huggingface.co/api/daily_papers?limit=40": {
+  "at": "2026-12-22T07:35:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "81a9d6c0d8433040"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.MA": {
+  "at": "2026-12-22T07:35:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7fa9c1535acd98d0"
+ },
+ "https://pypi.org/rss/project/vllm/releases.xml": {
+  "at": "2026-12-22T07:35:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7eb9f98db059dc9d"
+ },
+ "https://hacker-news.firebaseio.com/v0/beststories.json": {
+  "at": "2026-12-22T07:35:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "af87a5c58b687d6f"
+ },
+ "https://pypi.org/rss/project/langgraph/releases.xml": {
+  "at": "2026-12-22T07:35:49+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "9a37103d48d98aed"
+ },
+ "https://huggingface.co/api/models?sort=trendingScore&limit=20": {
+  "at": "2026-12-22T07:35:49+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c0535b8eae3c8020"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.SE": {
+  "at": "2026-12-22T07:35:49+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7781c646633c5a0a"
+ },
+ "https://pypi.org/rss/project/mcp/releases.xml": {
+  "at": "2026-12-22T07:35:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "1930d74b39812378"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.CR+AND+all:LLM": {
+  "at": "2026-12-22T07:35:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "6e5ee050219d3bd2"
+ },
+ "https://huggingface.co/blog/feed.xml": {
+  "at": "2026-12-22T07:35:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "709423aabb8182fe"
+ },
+ "https://pypi.org/rss/project/a2a-sdk/releases.xml": {
+  "at": "2026-12-22T07:35:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "2f66011a01fc908e"
+ },
+ "https://pypi.org/rss/project/anthropic/releases.xml": {
+  "at": "2026-12-22T07:35:52+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "5ddacddb84204455"
+ },
+ "https://pypi.org/rss/project/openai/releases.xml": {
+  "at": "2026-12-22T07:35:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "2ef674ebd2986670"
+ },
+ "https://pypi.org/rss/project/openai-agents/releases.xml": {
+  "at": "2026-12-22T07:35:54+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "20450d0e38037e83"
+ },
+ "https://pypi.org/rss/project/pydantic-ai/releases.xml": {
+  "at": "2026-12-22T07:35:55+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "5742a5967ce27179"
+ },
+ "https://pypi.org/rss/project/transformers/releases.xml": {
+  "at": "2026-12-22T07:35:56+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a13af5cbbba29d5b"
+ },
+ "https://pypi.org/rss/project/ray/releases.xml": {
+  "at": "2026-12-22T07:35:57+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "2bdd8fb0fa669732"
+ },
+ "https://pypi.org/rss/project/fastapi/releases.xml": {
+  "at": "2026-12-22T07:35:58+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "5950c9dca1ec7d71"
+ },
+ "https://pypi.org/rss/project/opentelemetry-sdk/releases.xml": {
+  "at": "2026-12-22T07:35:59+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a8c2f48c9a8f9791"
+ },
+ "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
+  "at": "2026-12-22T07:43:54+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f6c27c134d9cf3cd"
+ },
+ "https://arxiv.org/abs/2612.32710": {
+  "at": "2026-12-22T07:36:26+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "d91123600944536b"
+ },
+ "https://arxiv.org/abs/2612.34363": {
+  "at": "2026-12-22T07:36:26+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "fa614bc809f93e85"
+ },
+ "https://arxiv.org/abs/2612.33442": {
+  "at": "2026-12-22T07:36:26+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a3c604b0f7c6181c"
+ },
+ "https://arxiv.org/abs/2612.34289": {
+  "at": "2026-12-22T07:36:26+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7049df8eac481f82"
+ },
+ "https://arxiv.org/abs/2612.33053": {
+  "at": "2026-12-22T07:36:26+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "0353467bb845af2a"
+ },
+ "https://arxiv.org/abs/2612.34508": {
+  "at": "2026-12-22T07:36:26+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "af1d13efea02e144"
+ },
+ "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+  "at": "2026-12-22T07:36:27+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "20526ab10ec731d3"
+ },
+ "https://huggingface.co/Qwen/Qwen4-35B-A3B": {
+  "at": "2026-12-22T07:36:27+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f614916f697b9c71"
+ },
+ "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview": {
+  "at": "2026-12-22T07:36:27+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "e7fb9a95ad92cb0c"
+ },
+ "https://pypi.org/project/mcp/2.4.0/": {
+  "at": "2026-12-22T07:36:28+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "bfb23d055c339e20"
+ },
+ "https://pypi.org/project/langgraph/1.3.5/": {
+  "at": "2026-12-22T07:36:28+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "debed907608d9e3e"
+ },
+ "https://arxiv.org/abs/2612.33455": {
+  "at": "2026-12-22T07:43:34+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "97195271a664509b"
+ },
+ "https://huggingface.co/blog/LiquidAI/lfm3-dflash2": {
+  "at": "2026-12-22T07:43:34+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "6f160696ac1c8c65"
+ },
+ "https://huggingface.co/apple/FLiTo": {
+  "at": "2026-12-22T07:43:35+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f78b3779d9e11122"
+ },
+ "https://huggingface.co/blog/qwen4-harness-adapters": {
+  "at": "2026-12-22T07:43:35+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "db44f5acbe5c6cb1"
+ },
+ "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CHANGELOG.md": {
+  "at": "2026-12-22T07:43:35+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "858e3dcae571bfc0"
+ },
+ "https://raw.githubusercontent.com/openai/openai-python/main/CHANGELOG.md": {
+  "at": "2026-12-22T07:43:35+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "66e554c1dffe1a6c"
+ },
+ "https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/release.md": {
+  "at": "2026-12-22T07:43:36+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "5956521670d2885a"
+ },
+ "https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.98.0.adoc": {
+  "at": "2026-12-22T07:43:36+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "d3890d800c8b001a"
+ },
+ "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/CHANGELOG.md": {
+  "at": "2026-12-22T07:43:36+00:00",
+  "ok": false,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.24.0/CHANGELOG.md": {
+  "at": "2026-12-22T07:43:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "858e3dcae571bfc0"
+ },
+ "https://raw.githubusercontent.com/openai/openai-agents-python/v0.28.0/docs/release.md": {
+  "at": "2026-12-22T07:43:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "8cb243f28948707e"
+ },
+ "https://raw.githubusercontent.com/openai/openai-agents-python/v0.29.0/docs/release.md": {
+  "at": "2026-12-22T07:44:58+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "5956521670d2885a"
+ },
+ "https://huggingface.co/google/timesfm-3.0-pytorch": {
+  "at": "2026-12-22T07:44:59+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c5ad2ca11c2c90a8"
+ },
+ "https://huggingface.co/Prior-Labs/tabpfn_3_5": {
+  "at": "2026-12-22T07:44:59+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "20254d89a01baac6"
+ },
+ "https://huggingface.co/CohereLabs/cohere-transcribe-2.0": {
+  "at": "2026-12-22T07:44:59+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "30bd55dc5e38f6de"
+ },
+ "https://huggingface.co/amazon/chronos-3-base": {
+  "at": "2026-12-22T07:45:15+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "838bcdb3bffcb3a2"
+ }
+}

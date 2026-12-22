@@ -1,0 +1,170 @@
+{
+ "updated": "2026-12-22",
+ "note": "A starting shortlist, not a benchmark of our own. Several scores come from a vendor comparing itself with rivals, so test on your own work.",
+ "groups": [
+  {
+   "id": "coding",
+   "name": "Coding",
+   "entries": [
+    {
+     "model": "Claude Opus 5.6",
+     "maker": "Anthropic",
+     "why": "57.6% on FrontierCode 2.0 and 73.0% on Terminal-Bench 4.1, the highest in Anthropic's own comparison.",
+     "evidence_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "open_weights": false,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Gemini 4 Neon",
+     "maker": "Google",
+     "why": "46.2% on FrontierCode 2.0 and 65.2% on Terminal-Bench 4.1, as reported by Anthropic.",
+     "evidence_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "open_weights": false,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "GPT-6.3 Astra",
+     "maker": "OpenAI",
+     "why": "44.1% on FrontierCode 2.0 and 67.3% on Terminal-Bench 4.1, as reported by Anthropic.",
+     "evidence_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "open_weights": false,
+     "changed": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "reasoning",
+   "name": "General intelligence",
+   "entries": [
+    {
+     "model": "Claude Opus 5.6",
+     "maker": "Anthropic",
+     "why": "65 on the Artificial Analysis Intelligence Index v5.1, as reported by Anthropic.",
+     "evidence_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "open_weights": false,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Claude Fable 5.2",
+     "maker": "Anthropic",
+     "why": "62 on the same index, as reported by Anthropic.",
+     "evidence_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "open_weights": false,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "GPT-6.3 Astra",
+     "maker": "OpenAI",
+     "why": "61 on the same index, as reported by Anthropic.",
+     "evidence_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "open_weights": false,
+     "changed": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "workflows",
+   "name": "Business workflows",
+   "entries": [
+    {
+     "model": "Gemini 4 Neon",
+     "maker": "Google",
+     "why": "71.0% on AutomationBench 1.5, the highest listed, as reported by Anthropic.",
+     "evidence_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "open_weights": false,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Claude Opus 5.6",
+     "maker": "Anthropic",
+     "why": "63.0% on the same benchmark, as reported by Anthropic.",
+     "evidence_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "open_weights": false,
+     "changed": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "name": "Low cost",
+   "entries": [
+    {
+     "model": "Qwen4-35B-A3B",
+     "maker": "Alibaba",
+     "why": "Hosted from about $0.05 to $0.06 in and $0.27 to $0.36 out per million tokens, with a 1M context.",
+     "evidence_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "self-hosted",
+   "name": "Self-hosted",
+   "entries": [
+    {
+     "model": "DeepSeek V4.1 Flash 1214",
+     "maker": "DeepSeek",
+     "why": "40.6 on the Artificial Analysis index v5.0.2 and 53.0 on Terminal-Bench 4.1, as reported by Mistral.",
+     "evidence_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Mistral 5 Flash Preview",
+     "maker": "Mistral",
+     "why": "40.4 on the same index. Runs on 8 H100 or 2 B200 GPUs. Check its custom licence before commercial use.",
+     "evidence_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Qwen4-35B-A3B",
+     "maker": "Alibaba",
+     "why": "Much smaller: 35B parameters, about 3B active. A sensible first choice for modest hardware.",
+     "evidence_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "ml",
+   "name": "ML models",
+   "entries": [
+    {
+     "model": "Chronos 3",
+     "maker": "Amazon",
+     "why": "Time-series forecasting with an Apache 2.0 licence, so it can go into a product.",
+     "evidence_url": "https://huggingface.co/amazon/chronos-3-base",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Cohere Transcribe 2.0",
+     "maker": "Cohere",
+     "why": "Speech to text, released on 4 December with an Apache 2.0 licence.",
+     "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "TimesFM 3.0",
+     "maker": "Google",
+     "why": "Time-series forecasting. Its licence is non-commercial, so use it for evaluation only.",
+     "evidence_url": "https://huggingface.co/google/timesfm-3.0-pytorch",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "TabPFN 3.5",
+     "maker": "Prior Labs",
+     "why": "Predictions on tables. Free for research and evaluation only; production needs a paid licence.",
+     "evidence_url": "https://huggingface.co/Prior-Labs/tabpfn_3_5",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    }
+   ]
+  }
+ ]
+}
