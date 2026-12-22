@@ -1,0 +1,360 @@
+{
+ "date": "2026-12-23",
+ "headline": "Claude Opus 4.5 retires on 22 January, and its successor changes output guarantees and data retention. New GKE 1.38 clusters close IP access by default.",
+ "urgent": [
+  {
+   "text": "Move off Claude Opus 4.5 by 22 January. Requests to it will fail after that on Anthropic-run platforms, and Opus 5.6 needs code and compliance checks first.",
+   "sources": [
+    {
+     "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+     "label": "Anthropic model deprecations",
+     "opened_via": "script"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-23-1",
+   "story_key": "claude-opus-4-5-retirement-jan-2027",
+   "title": "Claude Opus 4.5 stops working on 22 January",
+   "slot": "models",
+   "stages": [
+    "deployment",
+    "execution"
+   ],
+   "verdict": "adopt",
+   "what_changed": "Anthropic will retire Claude Opus 4.5 on 22 January 2027. After that, requests to it fail. The recommended replacements are Opus 5.6, or Opus 5.5 if you cannot meet the data retention requirement of 5.6.",
+   "why_it_matters": "This is not a rename. Opus 5.6 always thinks, handles structured output differently and has new data retention terms, so the move touches code, evals and compliance together.",
+   "scale_note": "The dates cover Anthropic-run platforms, including Microsoft Foundry. Amazon Bedrock and Google-managed Claude set their own dates, so check each one.",
+   "next_step": "Search for claude-opus-4-5 in code, config and saved agents. Test on 5.5 and 5.6, and choose by eval result and retention rule.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+     "label": "Anthropic model deprecations",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-2",
+   "story_key": "claude-structured-outputs-v2",
+   "title": "Claude 5.6 no longer guarantees that output matches your schema",
+   "slot": "architecture",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "adopt",
+   "what_changed": "With Structured Outputs v2 on Opus 5.6 and Sonnet 5.6, the API no longer promises a schema match. This covers JSON output and strict tool use. A failed response ends with the stop reason schema_enforcement_failed. On Amazon Bedrock you currently get a 400 error instead.",
+   "why_it_matters": "Many services trust the model's JSON because the API guaranteed it. That contract is gone, so the check moves into your code. A service that ignores the stop reason may pass broken data to the next step.",
+   "scale_note": "In a chain of agents, one unchecked failure feeds the next. Validate at every hand-off, and cap retries so that failures do not multiply cost.",
+   "next_step": "Validate every structured response in your own code. Handle both the new stop reason and the Bedrock 400 before you switch models.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://claude.com/changelog/structured-outputs-v2",
+     "label": "Claude changelog",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.25.0/CHANGELOG.md",
+     "label": "Anthropic Python SDK 2.25.0 changelog",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Services treat model output as valid without checking it.",
+    "status": "emerging",
+    "solution": "Validate in code at each hand-off, with a clear path for a failed schema."
+   }
+  },
+  {
+   "id": "2026-12-23-3",
+   "story_key": "gke-1-38-dns-endpoint-default",
+   "title": "New GKE 1.38 clusters turn off IP access to the control plane",
+   "slot": "cloud",
+   "stages": [
+    "deployment",
+    "design"
+   ],
+   "verdict": "trial",
+   "what_changed": "From GKE 1.38, a new cluster created without endpoint settings gets a DNS address for its control plane, and IP access is off. The Google Cloud console now does this for new clusters on every version. Existing clusters do not change.",
+   "why_it_matters": "It is a safer default: access depends on an IAM permission, not on who can reach an address. But pipelines, firewall rules and scripts that expect an IPv4 endpoint will fail on the next new cluster.",
+   "scale_note": "Teams that create clusters automatically will meet this first. Terraform needs the google provider 8.13.0 or later to adopt the new default.",
+   "next_step": "Create one test cluster on 1.38 with your normal pipeline. Grant container.clusters.connect to the identities that deploy, then set the endpoint choice explicitly.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://docs.cloud.google.com/release-notes#December_22_2026",
+     "label": "Google Cloud release notes, 22 December",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-4",
+   "story_key": "claude-opus-5-6-data-retention",
+   "title": "Opus 5.6 keeps API data for 30 days unless you have an exemption",
+   "slot": "security",
+   "stages": [
+    "requirements",
+    "design"
+   ],
+   "verdict": "assess",
+   "what_changed": "For self-serve Claude Platform customers, Opus 5.6 comes with data retention: Anthropic or the cloud provider stores data for 30 days. Enterprise customers can get zero retention, and others can apply. A new option lets customers encrypt and hold the data themselves while automated systems check it for abuse.",
+   "why_it_matters": "If your contracts promise that a vendor stores nothing, a model upgrade can break that promise with no code change. Retention is now a property of each model, not only of your account.",
+   "scale_note": "Any router or fallback that can pick Opus 5.6 inherits these terms. Set the allowed models by data class, not by application.",
+   "next_step": "List which workloads promise zero retention. Confirm your account's terms before you allow Opus 5.6 for them, and use Opus 5.5 until that is settled.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+     "label": "Claude changelog",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Changing a model can change where customer data is kept, without anyone noticing.",
+    "status": "emerging",
+    "solution": "Keep an approved model list for each class of data, and enforce it at the gateway."
+   }
+  },
+  {
+   "id": "2026-12-23-5",
+   "story_key": "semantic-cache-two-stage-check",
+   "title": "A similarity score alone makes semantic caching serve wrong answers",
+   "slot": "context",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "AWS tested a semantic cache for data questions. Opposites such as \"top 10\" and \"bottom 10\" scored as similar as true rewordings, so no single threshold was safe. Adding a yes/no check by a small model caught 77% of rewordings with no wrong answers in its test set.",
+   "why_it_matters": "A wrong cache hit looks like a fast, confident answer. The pattern is simple: search loosely, then confirm with a cheap model. Near-exact repeats came back in about 170 ms instead of about 14 seconds.",
+   "scale_note": "The cache cluster runs all the time, so it pays off only with enough repeated questions. The speed figures come from just eight questions, so measure on your own traffic.",
+   "next_step": "Collect pairs of your users' questions that look alike but need different answers. Run them against your cache before you trust its threshold.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+     "label": "AWS Machine Learning Blog",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Semantic caches return the wrong answer when two questions differ by one word.",
+    "status": "emerging",
+    "solution": "A second check by a small model before a cached answer is served."
+   }
+  },
+  {
+   "id": "2026-12-23-6",
+   "story_key": "github-qubot-learning-loops",
+   "title": "GitHub's data agent learns between requests, through reviewed changes",
+   "slot": "agents",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "GitHub added two loops to its internal analytics agent. Each night it builds a searchable library from queries people really ran. Each week it reads past sessions, finds repeated failures and opens a pull request with a fix. The library raised accuracy on hard questions by about 20 points in GitHub's own tests.",
+   "why_it_matters": "Most agent memory grows without review. Here, lessons about behaviour go through a pull request, so memory has an owner, a history and a rollback. The loops run outside user requests, so they add no meaningful delay.",
+   "scale_note": "Unproven at 1,000 agents. GitHub merges queries that differ only in dates or values, and caps each user and schema, so one heavy user cannot fill the library.",
+   "next_step": "Review one week of agent sessions for errors the agent recovered from by itself. Fix the top one through a pull request to its instructions.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+     "label": "GitHub Blog",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Agents repeat the same mistakes because recovered failures are never seen.",
+    "status": "emerging",
+    "solution": "Review sessions in bulk on a schedule and propose fixes as pull requests."
+   }
+  },
+  {
+   "id": "2026-12-23-7",
+   "story_key": "agentcore-dogwood-policy-authoring",
+   "title": "Turn written rules into agent policies, and see which ones cannot be enforced",
+   "slot": "security",
+   "stages": [
+    "requirements",
+    "design"
+   ],
+   "verdict": "assess",
+   "what_changed": "An AWS skill for coding agents turns plain rules into Dogwood policies, which AgentCore checks on each tool call. They can cover sequence and rate, such as no refund without a prior dispute. In AWS's example, four of six rules became policies; two were set aside with reasons.",
+   "why_it_matters": "The rules that do not translate are the useful finding: they show where you only think you have a control. Policies sit in Git beside the tools they govern, so they can be reviewed like code.",
+   "scale_note": "Rate and history rules look only at the current session. An agent that opens many sessions could pass a per-session limit, so keep hard limits in the service too.",
+   "next_step": "Write down five rules for one agent. Mark which are enforced outside the agent today, and which exist only in the prompt.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/",
+     "label": "AWS Machine Learning Blog",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-8",
+   "story_key": "google-realtime-agent-evaluation",
+   "title": "Scoring every agent turn broke at 1 million a day; four fixes made it hold",
+   "slot": "operations",
+   "stages": [
+    "execution",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "A Google Cloud team scored each agent turn in the background with a second model. In load tests of a million interactions a day, slow calls timed out, the queue sent them again and results were written twice. They fixed worker size, concurrency, retry timing and duplicate checks.",
+   "why_it_matters": "An evaluation pipeline is a production system. If it retries badly or counts twice, your quality numbers are wrong just when traffic is high. The user never waits, because scoring happens after the reply.",
+   "scale_note": "Match the queue's timeout to how long scoring really takes, slow the retries down, and give each turn an ID that is checked before writing.",
+   "next_step": "Send copies of agent turns to a queue and score a sample. Test it at your peak load before anyone relies on the dashboard.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/",
+     "label": "Google Cloud Blog",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-9",
+   "story_key": "agentcore-agent-cost-visibility",
+   "title": "AWS can now estimate what each agent, session and step costs",
+   "slot": "operations",
+   "stages": [
+    "execution",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "Amazon Bedrock AgentCore can now estimate cost per agent, session and step, in preview. In AWS's sample, model calls made up 62% to 95% of session cost. You must enable CloudWatch Transaction Search and tracing on each AgentCore resource, or many costs will not appear.",
+   "why_it_matters": "A monthly bill cannot show which step wasted money. The split matters: when model calls dominate, shorten the context or change the model; when compute dominates, fix idle time.",
+   "scale_note": "Alarms can fire on estimated dollars per agent. Estimates use public prices without your discounts, so use them to compare agents, not to check invoices.",
+   "next_step": "Trace one agent, put cost beside task success, and set an alarm on its cost.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+     "label": "AWS Machine Learning Blog",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-10",
+   "story_key": "vertex-feature-store-shutdown-feb-2027",
+   "title": "Two Vertex AI Feature Store services shut down on 17 February",
+   "slot": "cloud",
+   "stages": [
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "Google will switch off Vertex AI Feature Store (Legacy) and the Optimized online serving option on 17 February 2027. Their APIs will stop. For Optimized serving, Google points to Bigtable online serving, and to Vector Search for embeddings.",
+   "why_it_matters": "Feature stores sit in the path of live predictions, such as fraud or ranking. If the API stops, the model still runs but its inputs are missing, which can fail without a clear error.",
+   "scale_note": "Plan for a period where old and new stores run side by side, so that you can compare values and latency before you switch.",
+   "next_step": "Check your projects for both services this week. Do not start anything new on them.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 1
+   },
+   "sources": [
+    {
+     "url": "https://docs.cloud.google.com/vertex-ai/docs/deprecations",
+     "label": "Vertex AI deprecations",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-11",
+   "story_key": "enterprise-agent-benchmark-oracle-audit",
+   "title": "An audit of 649 agent test tasks found checks that were wrong",
+   "slot": "industry",
+   "stages": [
+    "requirements",
+    "execution"
+   ],
+   "verdict": "assess",
+   "what_changed": "Researchers audited the database checks in EnterpriseOps-Gym, a benchmark for enterprise agents. Some checks contradicted each other, accepted duplicate records or expected values the tools could not produce. Keeping only 475 usable tasks raised every model's pass rate by 1.4 to 12 points.",
+   "why_it_matters": "Teams choose models and approve releases on scores like these. A wrong check can hide a good agent or pass a bad one, and your own evals can have the same faults.",
+   "scale_note": "On 19 tasks that compared text with numbers, a simple type fix turned 36 of 190 failures into passes. Small faults in checks add up quickly across many runs.",
+   "next_step": "Have a person complete ten of your own eval tasks by hand. If the check rejects a correct result, fix the check first.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.35219",
+     "label": "arXiv 2612.35219, accepted at an ICSE 2027 workshop",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Agent evals can score correct work as wrong, and wrong work as correct.",
+    "status": "open"
+   }
+  }
+ ],
+ "followups": [],
+ "status": "complete",
+ "dropped": 0,
+ "generated_at": "2026-12-22T23:36:29+00:00",
+ "sources_total": 57,
+ "failures": []
+}
