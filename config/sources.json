@@ -1,0 +1,151 @@
+{
+ "sources": [
+  {
+   "id": "hf-daily-papers",
+   "slot": "agents",
+   "kind": "hf_papers",
+   "url": "https://huggingface.co/api/daily_papers?limit=40",
+   "limit": 25
+  },
+  {
+   "id": "hf-trending-models",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?sort=trendingScore&limit=20",
+   "days": 30,
+   "limit": 12
+  },
+  {
+   "id": "hf-blog",
+   "slot": "operations",
+   "kind": "feed",
+   "url": "https://huggingface.co/blog/feed.xml",
+   "limit": 12
+  },
+  {
+   "id": "arxiv-agents",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.MA",
+   "limit": 12
+  },
+  {
+   "id": "arxiv-software",
+   "slot": "architecture",
+   "kind": "feed",
+   "url": "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.SE",
+   "limit": 12
+  },
+  {
+   "id": "arxiv-security",
+   "slot": "security",
+   "kind": "feed",
+   "url": "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.CR+AND+all:LLM",
+   "limit": 10
+  },
+  {
+   "id": "pypi-vllm",
+   "slot": "operations",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/vllm/releases.xml",
+   "limit": 2,
+   "prefix": "vllm"
+  },
+  {
+   "id": "pypi-langgraph",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/langgraph/releases.xml",
+   "limit": 2,
+   "prefix": "langgraph"
+  },
+  {
+   "id": "pypi-mcp",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/mcp/releases.xml",
+   "limit": 2,
+   "prefix": "mcp"
+  },
+  {
+   "id": "pypi-a2a-sdk",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/a2a-sdk/releases.xml",
+   "limit": 2,
+   "prefix": "a2a-sdk"
+  },
+  {
+   "id": "pypi-anthropic",
+   "slot": "tools",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/anthropic/releases.xml",
+   "limit": 2,
+   "prefix": "anthropic"
+  },
+  {
+   "id": "pypi-openai",
+   "slot": "tools",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/openai/releases.xml",
+   "limit": 2,
+   "prefix": "openai"
+  },
+  {
+   "id": "pypi-openai-agents",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/openai-agents/releases.xml",
+   "limit": 2,
+   "prefix": "openai-agents"
+  },
+  {
+   "id": "pypi-pydantic-ai",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/pydantic-ai/releases.xml",
+   "limit": 2,
+   "prefix": "pydantic-ai"
+  },
+  {
+   "id": "pypi-transformers",
+   "slot": "models",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/transformers/releases.xml",
+   "limit": 2,
+   "prefix": "transformers"
+  },
+  {
+   "id": "pypi-ray",
+   "slot": "operations",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/ray/releases.xml",
+   "limit": 2,
+   "prefix": "ray"
+  },
+  {
+   "id": "pypi-fastapi",
+   "slot": "tools",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/fastapi/releases.xml",
+   "limit": 2,
+   "prefix": "fastapi"
+  },
+  {
+   "id": "pypi-opentelemetry-sdk",
+   "slot": "operations",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/opentelemetry-sdk/releases.xml",
+   "limit": 2,
+   "prefix": "opentelemetry-sdk"
+  },
+  {
+   "id": "hacker-news-best",
+   "slot": "industry",
+   "kind": "hn",
+   "url": "https://hacker-news.firebaseio.com/v0/beststories.json",
+   "limit": 60,
+   "days": 3
+  }
+ ]
+}

@@ -11,7 +11,7 @@ The owner is an AI Architect. Every morning the radar researches new tools, prac
 
 ## 2. Decided by the owner
 - Claude plus small scripts (option 2).
-- Runs daily at 4 AM. Asia/Kolkata is **[call]**, taken from the owner's other scheduled tasks.
+- Runs daily at 5 AM Asia/Kolkata (first requested as 4 AM, changed by the owner on 2026-12-22).
 - Each day's research is pushed directly to `main`.
 - A hosted HTML page shows all previous days.
 - Coverage: tools, practices, industry needs and problems, LLM releases, strongest LLMs, ML models; across requirements, design, execution, languages/frameworks, deployment and scaling. Agent scalability is always considered.
@@ -22,7 +22,7 @@ The owner is an AI Architect. Every morning the radar researches new tools, prac
 | Brevity | At most 7 items a day, plus an urgent line only when needed |
 | Trust | Every item has an https source opened during that run; no source opened, no item |
 | Uniqueness | An item returns only with a stated material change |
-| Timeliness | Scheduled 03:40 IST so it is normally ready around 04:00 **[call]** |
+| Timeliness | Scheduled 05:00 IST; normally ready within about 30 minutes **[call]** |
 | Idempotency | A second run on the same day does not duplicate or overwrite a completed day |
 | Failure visibility | Unreachable sources are listed on the day's page; the site shows a warning when the latest day is over 26 hours old |
 | Integrity | Nothing is pushed unless validation passes; a run may change only `data/` and `docs/` site output |
@@ -57,7 +57,7 @@ Verdicts: Adopt, Trial, Assess, Hold.
 
 ## 6. High-level design
 
-    03:40 IST scheduled Claude Code task (fresh cloud session, repo cloned)
+    05:00 IST schedule wakes a dedicated Claude Code session that holds the repo
       collect   script   fetch configured feeds, record failures
       dedupe    script   drop anything already in history
       judge     Claude   open sources, research gaps, score, write the draft
@@ -114,7 +114,7 @@ Without a profile, fit scores 1 for every item, so ranking rests on the other th
 - Claude Duet's public pages do not document pushing to a repo, so the runner is a Claude Code scheduled task.
 - The repo is empty. `main` must be created, and confirmed as the default branch, before the first run.
 - An unattended job writes to `main`. The path check and validation limit the damage; git history allows a revert.
-- To verify during the build: a scheduled fresh session receives this repo and can push to `main`.
+- Tested 2026-12-22: a fresh scheduled session starts without the repo, so a dedicated session is used. It pushed to `main` successfully after one permission grant.
 
 ## 10. Testing and acceptance
 - Unit tests for each script, including repeats, 8 items, missing source, unsafe HTML and out-of-scope paths.

@@ -1,0 +1,48 @@
+"""Vocabulary shared by every step, and URL identity."""
+import re
+from urllib.parse import parse_qsl, urlencode, urlsplit
+
+SLOTS = {
+    "models": "Models",
+    "agents": "Agents and scaling",
+    "tools": "Tools and languages",
+    "architecture": "Architecture and practices",
+    "operations": "Deployment and operations",
+    "security": "Security and governance",
+    "industry": "Industry signal",
+}
+STAGES = {
+    "requirements": "Requirements",
+    "design": "Design",
+    "execution": "Execution",
+    "languages": "Languages and frameworks",
+    "deployment": "Deployment",
+    "scaling": "Scaling",
+}
+VERDICTS = {"adopt": "Adopt", "trial": "Trial", "assess": "Assess", "hold": "Hold"}
+MAX_ITEMS = 7
+
+_TRACKING = re.compile(r"^(utm_.*|ref|ref_src|fbclid|gclid|mc_[ce]id)$", re.I)
+_PAPER = re.compile(r"^/(?:abs|pdf|html|papers)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?$")
+
+
+def is_https(url):
+    if not isinstance(url, str) or re.search(r"[\s\x00-\x1f\"'<>\\]", url):
+        return False
+    try:
+        parts = urlsplit(url)
+        return parts.scheme == "https" and bool(parts.hostname)
+    except ValueError:
+        return False
+
+
+def canonical_url(url):
+    """One identity per page, whatever tracking or format variant was used."""
+    parts = urlsplit(url)
+    host = (parts.hostname or "").removeprefix("www.")
+    path = parts.path.rstrip("/")
+    paper = _PAPER.match(path)
+    if host in ("arxiv.org", "export.arxiv.org", "huggingface.co") and paper:
+        return f"https://arxiv.org/abs/{paper.group(1)}"
+    query = urlencode([(k, v) for k, v in parse_qsl(parts.query) if not _TRACKING.match(k)])
+    return f"https://{host}{path}" + (f"?{query}" if query else "")

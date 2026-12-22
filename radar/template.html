@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Architect Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%232f6fb3' stroke-width='3'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23187a53'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #eef2f6; --surface: #ffffff; --ink: #14202e; --soft: #4d5c6e; --line: #d3dbe4; --field: #f7f9fb;
+  --adopt: #14704a; --trial: #22609f; --assess: #855200; --hold: #a3332e; --focus: #22609f;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101820; --surface: #18222d; --ink: #e6ecf2; --soft: #a3b1c0; --line: #2d3a48; --field: #131c25;
+    --adopt: #5cc794; --trial: #7db4ee; --assess: #e2ac4e; --hold: #f08d86; --focus: #7db4ee;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 128px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); }
+a { color: var(--trial); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.25; font-weight: 650; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 20px; padding-top: 12px; padding-bottom: 10px; }
+.brand { font-weight: 700; font-size: 18px; white-space: nowrap; }
+.search { flex: 1; max-width: 460px; margin-left: auto; }
+.search input { width: 100%; padding: 8px 12px; background: var(--field); border: 1px solid var(--line); border-radius: 8px; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 12px 9px; color: var(--soft); white-space: nowrap; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected=true] { color: var(--ink); font-weight: 600; border-color: var(--ink); }
+main.wrap { padding-top: 28px; padding-bottom: 72px; min-height: 70vh; }
+.note { border-left: 4px solid var(--assess); background: var(--surface); padding: 12px 16px; margin-bottom: 20px; }
+.note.urgent { border-color: var(--hold); }
+.note strong { display: block; }
+.dayhead { display: grid; gap: 8px; margin-bottom: 24px; }
+.dayhead h1 { font-size: clamp(22px, 3.2vw, 30px); max-width: 30em; }
+.daynav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--soft); }
+.daynav b { color: var(--ink); }
+.plain { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; }
+.plain:hover:not(:disabled) { border-color: var(--soft); }
+.plain:disabled { opacity: .45; cursor: default; }
+.today { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 32px; align-items: start; }
+.side { position: sticky; top: 124px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.side { max-height: calc(100vh - 140px); overflow-y: auto; }
+.side h2 { font-size: 16px; }
+.side ol { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.side li a { display: grid; grid-template-columns: 22px minmax(0, 1fr); padding: 7px 0; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.35; }
+.side li a:hover span { text-decoration: underline; }
+.side li b { font-variant-numeric: tabular-nums; }
+.side p { color: var(--soft); font-size: 14px; }
+.side svg { display: block; width: 100%; height: auto; margin: 8px 0; }
+.items { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.item { padding: 20px 22px; }
+.item + .item { border-top: 1px solid var(--line); }
+.item:target, .item.hit { box-shadow: inset 4px 0 0 var(--focus); }
+.item header { position: static; background: none; border: 0; display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.item h3 { font-size: 18px; }
+.item .meta { color: var(--soft); font-size: 14px; margin: 3px 0 8px; }
+.v { font-size: 14px; font-weight: 650; white-space: nowrap; }
+.v::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: currentColor; }
+.adopt { color: var(--adopt); } .trial { color: var(--trial); } .assess { color: var(--assess); } .hold { color: var(--hold); }
+.facts { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 8px 16px; margin: 14px 0 0; }
+.facts dt { color: var(--soft); font-size: 14px; padding-top: 1px; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.next { font-weight: 600; }
+details summary { cursor: pointer; color: var(--trial); margin-top: 8px; width: fit-content; }
+.foot { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 14px; color: var(--soft); }
+.unverified { color: var(--assess); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+.filters button { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+.filters button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filters span { opacity: .75; font-variant-numeric: tabular-nums; }
+.filters select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.lead { color: var(--soft); max-width: 65ch; margin-top: 6px; }
+.group { margin-top: 28px; }
+.group h2 { font-size: 18px; margin-bottom: 10px; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 28px; color: var(--soft); }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-top: 1px solid var(--line); }
+thead th { border-top: 0; color: var(--soft); font-size: 14px; font-weight: 500; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td:first-child { min-width: 150px; font-weight: 600; }
+td.why { min-width: 260px; }
+.article { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-top: 20px; }
+.article > * { max-width: 68ch; }
+.article h3 { margin: 20px 0 4px; font-size: 17px; }
+.sources { margin-top: 24px; color: var(--soft); font-size: 14px; }
+@media (max-width: 920px) {
+  .today { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; order: -1; max-width: 460px; max-height: none; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  html { scroll-padding-top: 160px; }
+  .wrap { padding: 0 14px; }
+  .bar { flex-wrap: wrap; gap: 8px; }
+  .search { max-width: none; flex-basis: 100%; }
+  .item { padding: 18px 16px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd + dt { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media print { header, .filters, .side, .foot { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">Architect Radar</div>
+    <div class="search"><input id="q" type="search" placeholder="Search every day  ( / )" aria-label="Search every day" autocomplete="off"></div>
+  </div>
+  <div class="wrap tabs" role="tablist" id="tabs" aria-label="Sections"></div>
+</header>
+<main class="wrap" id="main" role="tabpanel" tabindex="-1"></main>
+<noscript><p class="wrap">This page needs JavaScript. The raw data is in the repository under data/days.</p></noscript>
+<script type="application/json" id="data">__RADAR_DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const main = document.getElementById("main"), q = document.getElementById("q"), tabs = document.getElementById("tabs");
+const TABS = { today: "Today", topics: "Topics", stages: "Build stages", models: "Model board", problems: "Industry problems", weekly: "Weekly", archive: "Archive" };
+const RINGS = ["adopt", "trial", "assess", "hold"];
+let days = D.days.slice(), olderLoaded = !D.months.length, verdict = "";
+
+// Every value reaches the page as text, never as markup.
+function h(tag, props, ...kids) {
+  const svg = ["svg", "circle", "line", "text", "g", "a:svg", "title"].includes(tag);
+  const node = svg ? document.createElementNS("http://www.w3.org/2000/svg", tag.replace(":svg", "")) : document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value == null || value === false) continue;
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value === true ? "" : value);
+  }
+  node.append(...kids.flat(9).filter(k => k != null && k !== false && k !== ""));
+  return node;
+}
+const link = (url, text, cls) => /^https:\/\//.test(url) ? h("a", { href: url, target: "_blank", rel: "noopener noreferrer", class: cls }, text) : text;
+const nice = (iso, long) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", weekday: long ? "long" : undefined, day: "numeric", month: long ? "long" : "short", year: "numeric" });
+const all = () => days.flatMap(d => d.items.map(i => ({ ...i, date: d.date })));
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const go = hash => { location.hash = hash; };
+
+function sources(list) {
+  return list.map((s, n) => [n ? ", " : "", link(s.url, s.label), s.opened_via === "web" ? h("span", { class: "unverified" }, " (opened by Claude, not script-verified)") : null]);
+}
+function facts(i) {
+  const row = (name, value, cls) => value ? [h("dt", {}, name), h("dd", { class: cls }, value)] : [];
+  return h("dl", { class: "facts" },
+    row("Why it matters", i.why_it_matters),
+    row("With 1,000 agents", i.scale_note),
+    row("What is different", i.material_change),
+    row("Next step", i.next_step, "next"),
+    row("Sources", sources(i.sources)));
+}
+function item(i, open, number) {
+  const ask = word => link(`https://github.com/${D.repo}/issues/new?title=${encodeURIComponent(`radar: ${word} ${i.id}`)}&body=${encodeURIComponent(i.title)}`, { useful: "Useful", noise: "Noise", deeper: "Go deeper" }[word]);
+  return h("article", { class: "item", id: "item-" + i.id },
+    h("header", {}, h("h3", {}, number ? `${number}. ${i.title}` : i.title), h("span", { class: "v " + i.verdict }, D.verdicts[i.verdict])),
+    h("p", { class: "meta" }, [open ? null : nice(i.date) + ", ", `${D.slots[i.slot]} · ${i.stages.map(s => D.stages[s]).join(", ")}`]),
+    h("p", {}, i.what_changed),
+    open ? facts(i) : h("details", {}, h("summary", {}, "Why it matters and next step"), facts(i)),
+    open && h("div", { class: "foot" }, h("span", {}, "Tune your radar:"), ask("useful"), ask("noise"), ask("deeper")));
+}
+const list = (items, none) => items.length ? h("div", { class: "items" }, items.map(i => item(i))) : h("p", { class: "empty" }, none);
+
+function plot(items) {
+  const slots = Object.keys(D.slots), short = ["Models", "Agents", "Tools", "Architecture", "Operations", "Security", "Industry"];
+  const C = 200, R = [45, 82, 117, 150], step = 2 * Math.PI / slots.length, at = (r, a) => [C + r * Math.sin(a), C - r * Math.cos(a)];
+  const seen = {};
+  const svg = h("svg", { viewBox: "0 0 400 400", role: "group", "aria-label": "Today's items by topic and verdict" },
+    R.map(r => h("circle", { cx: C, cy: C, r, fill: "none", stroke: "var(--line)", "stroke-width": 1.5 })),
+    slots.map((s, n) => { const [x, y] = at(R[3], n * step); return h("line", { x1: C, y1: C, x2: x, y2: y, stroke: "var(--line)" }); }),
+    slots.map((s, n) => { const [x, y] = at(174, (n + .5) * step); return h("text", { x, y: y + 4, "text-anchor": "middle", "font-size": 13, fill: "var(--soft)" }, short[n]); }));
+  items.forEach((i, n) => {
+    const key = i.slot + i.verdict, k = seen[key] = (seen[key] || 0) + 1, ring = RINGS.indexOf(i.verdict);
+    const r = ring ? (R[ring] + R[ring - 1]) / 2 : 27, spread = [0, -.27, .27, -.4, .4, -.13, .13][k - 1];
+    const [x, y] = at(r, (slots.indexOf(i.slot) + .5 + spread) * step);
+    svg.append(h("a:svg", { href: "#item/" + i.id, "aria-label": `${n + 1}. ${i.title}, ${D.verdicts[i.verdict]}` }, h("title", {}, i.title),
+      h("circle", { cx: x, cy: y, r: 13, fill: `var(--${i.verdict})`, stroke: "var(--surface)", "stroke-width": 2 }),
+      h("text", { x, y: y + 5, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "var(--surface)" }, n + 1)));
+  });
+  return h("aside", { class: "side" }, h("h2", {}, "Where today's items sit"), svg,
+    h("p", {}, "Centre to edge: ", RINGS.map((v, n) => [n ? ", " : "", h("span", { class: v }, D.verdicts[v])]), "."),
+    h("ol", {}, items.map((i, n) => h("li", {}, h("a", { href: "#item/" + i.id }, h("b", { class: i.verdict }, n + 1), h("span", {}, i.title))))));
+}
+
+const VIEWS = {
+  today(date) {
+    const n = Math.max(0, days.findIndex(d => d.date === date)), day = days[n];
+    if (!day) return h("p", { class: "empty" }, "The first radar has not been published yet.");
+    const stale = n === 0 && Date.now() - Date.parse(day.generated_at) > 26 * 36e5;
+    const step = (to, text) => h("button", { class: "plain", disabled: !days[to], onclick: () => go("today/" + days[to].date) }, text);
+    const checked = day.sources_total ? `${day.sources_total - day.failures.length} of ${day.sources_total} feeds read` : "";
+    return [
+      stale && h("div", { class: "note" }, h("strong", {}, "This radar is out of date"), `The last run finished on ${nice(day.date)}. The daily job may have failed.`),
+      h("div", { class: "dayhead" },
+        h("div", { class: "daynav" }, step(n + 1, "Previous day"), h("b", {}, nice(day.date, true)), step(n - 1, "Next day"),
+          h("span", {}, [plural(day.items.length, "item"), checked].filter(Boolean).join(", "))),
+        h("h1", {}, day.headline)),
+      day.urgent.map(u => h("div", { class: "note urgent" }, h("strong", {}, "Act now"), h("p", {}, u.text), h("p", { class: "meta" }, sources(u.sources)))),
+      h("div", { class: "today" },
+        h("div", {},
+          day.items.length ? h("div", { class: "items" }, day.items.map((i, k) => item(i, true, k + 1))) : h("p", { class: "empty" }, "Nothing major today."),
+          day.followups.map(f => h("section", { class: "article" }, h("h2", {}, "You asked to go deeper: " + f.title), f.body.split("\n").map(p => h("p", {}, p)), h("p", { class: "sources" }, "Sources: ", sources(f.sources)))),
+          day.failures.length ? h("p", { class: "sources" }, "Feeds that failed this run: " + day.failures.map(f => f.id).join(", ")) : null,
+          day.dropped ? h("p", { class: "sources" }, plural(day.dropped, "draft item") + " failed a rule and was left out.") : null),
+        day.items.length ? plot(day.items) : null)];
+  },
+  topics: key => browse("topics", "Topics", "Everything the radar has listed, by what it is about.", D.slots, key, (i, k) => i.slot === k),
+  stages: key => browse("stages", "Build stages", "The same items, by where they help while you build.", D.stages, key, (i, k) => i.stages.includes(k)),
+  models(key) {
+    const groups = D.models.groups;
+    if (!groups.length) return h("p", { class: "empty" }, "The model board is filled in by the first full run.");
+    const show = groups.filter(g => !key || g.id === key);
+    return [h("h1", {}, "Model board"), h("p", { class: "lead" }, `${D.models.note || ""} Last changed ${nice(D.models.updated)}.`),
+      h("div", { class: "filters" }, h("button", { "aria-pressed": String(!key), onclick: () => go("models") }, "All uses"),
+        groups.map(g => h("button", { "aria-pressed": String(g.id === key), onclick: () => go("models/" + g.id) }, g.name))),
+      show.map(g => h("section", { class: "group" }, h("h2", {}, g.name), h("div", { class: "scroll" }, h("table", {},
+        h("thead", {}, h("tr", {}, ["Model", "Maker", "Why it is here", "Weights", "Evidence", "Since"].map(t => h("th", { scope: "col" }, t)))),
+        h("tbody", {}, g.entries.map(e => h("tr", {}, h("td", {}, e.model), h("td", {}, e.maker), h("td", { class: "why" }, e.why),
+          h("td", {}, e.open_weights ? "Open" : "Closed"), h("td", {}, link(e.evidence_url, "Source")), h("td", { class: "num" }, nice(e.changed)))))))))];
+  },
+  problems(key) {
+    const found = all().filter(i => i.problem), show = found.filter(i => !key || i.problem.status === key);
+    const pick = (k, text) => h("button", { "aria-pressed": String((key || "") === k), onclick: () => go("problems" + (k && "/" + k)) }, text);
+    return [h("h1", {}, "Industry problems"), h("p", { class: "lead" }, "Problems teams are reporting, and what is emerging to solve them. Open ones may be product opportunities."),
+      h("div", { class: "filters" }, pick("", "All"), pick("open", "Still open"), pick("emerging", "Solution emerging")),
+      show.length ? h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Problem", "What is emerging", "From"].map(t => h("th", { scope: "col" }, t)))),
+        h("tbody", {}, show.map(i => h("tr", {}, h("td", { class: "why" }, i.problem.statement), h("td", { class: "why" }, i.problem.status === "open" ? h("span", { class: "v assess" }, "Still open") : i.problem.solution),
+          h("td", {}, h("a", { href: "#item/" + i.id }, i.title))))))) : h("p", { class: "empty" }, "No problems recorded here yet.")];
+  },
+  weekly(date) {
+    if (!D.weekly.length) return h("p", { class: "empty" }, "The first weekly edition arrives on Sunday: what moved between verdicts, and a deeper look at one build stage.");
+    const w = D.weekly.find(x => x.date === date) || D.weekly[0];
+    return [h("div", { class: "filters" }, D.weekly.map(x => h("button", { "aria-pressed": String(x === w), onclick: () => go("weekly/" + x.date) }, nice(x.date)))),
+      h("section", { class: "article" }, h("p", { class: "meta" }, D.stages[w.stage]), h("h1", {}, w.title), h("p", { class: "lead" }, w.takeaway),
+        w.sections.map(s => [h("h3", {}, s.heading), h("p", {}, s.text)]),
+        h("h3", {}, "What moved this week"), w.movements.length ? w.movements.map(m => h("p", {}, h("a", { href: "#item/" + m.id }, m.title), `: ${D.verdicts[m.from]} to ${D.verdicts[m.to]}`)) : h("p", {}, "No verdicts changed."),
+        h("p", { class: "sources" }, "Sources: ", sources(w.sources)))];
+  },
+  archive() {
+    const months = [...new Set(days.map(d => d.date.slice(0, 7)))];
+    return [h("h1", {}, "Archive"), h("p", { class: "lead" }, `${plural(days.length, "day")} loaded. Nothing is ever deleted.`),
+      months.map(m => h("section", { class: "group" }, h("h2", {}, new Date(m + "-01T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })),
+        h("div", { class: "scroll" }, h("table", {}, h("tbody", {}, days.filter(d => d.date.startsWith(m)).map(d => h("tr", {},
+          h("td", {}, h("a", { href: "#today/" + d.date }, nice(d.date))), h("td", { class: "why" }, d.headline), h("td", { class: "num" }, d.status === "failed" ? "Run failed" : plural(d.items.length, "item"))))))))),
+      older()];
+  }
+};
+function older() {
+  return olderLoaded ? null : h("p", { class: "group" }, h("button", { class: "plain", onclick: async () => { await loadOlder(); show(); } }, "Load older days"));
+}
+function verdictFilter() {
+  const box = h("select", { "aria-label": "Verdict", onchange: e => { verdict = e.target.value; show(); } }, h("option", { value: "" }, "Any verdict"), RINGS.map(v => h("option", { value: v }, D.verdicts[v])));
+  box.value = verdict;
+  return box;
+}
+const byVerdict = items => items.filter(i => !verdict || i.verdict === verdict);
+function browse(tab, title, lead, names, key, match) {
+  const items = byVerdict(all()), keys = Object.keys(names).filter(k => !key || k === key);
+  return [h("h1", {}, title), h("p", { class: "lead" }, lead),
+    h("div", { class: "filters" }, h("button", { "aria-pressed": String(!key), onclick: () => go(tab) }, "All"),
+      Object.entries(names).map(([k, name]) => h("button", { "aria-pressed": String(k === key), onclick: () => go(`${tab}/${k}`) }, name + " ", h("span", {}, items.filter(i => match(i, k)).length))), verdictFilter()),
+    keys.map(k => { const some = items.filter(i => match(i, k)); return key || some.length ? h("section", { class: "group" }, h("h2", {}, names[k]), list(some, "Nothing here yet.")) : null; }), older()];
+}
+async function loadOlder() {
+  if (olderLoaded) return;
+  const got = await Promise.all(D.months.map(m => fetch(`archive/${m}.json`).then(r => r.ok ? r.json() : []).catch(() => [])));
+  days = [...D.days, ...got.flat()].sort((a, b) => a.date < b.date ? 1 : -1);
+  olderLoaded = got.every(g => g.length);
+}
+function search(text) {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = byVerdict(all()).filter(i => { const body = JSON.stringify([i, D.slots[i.slot], D.verdicts[i.verdict], i.stages.map(s => D.stages[s])]).toLowerCase(); return words.every(w => body.includes(w)); });
+  return [h("h1", {}, `${plural(found.length, "result")} for "${text}"`), h("div", { class: "filters" }, verdictFilter()), list(found, "Nothing matches. Try fewer words, or another verdict."), older()];
+}
+function show() {
+  const [tab, key] = location.hash.slice(1).split("/"), text = q.value.trim();
+  let view = VIEWS[tab] ? tab : "today", arg = key, target = null;
+  if (tab === "item") { target = key; arg = (all().find(i => i.id === key) || {}).date; }
+  for (const b of tabs.children) { const on = !text && b.dataset.tab === view; b.setAttribute("aria-selected", on); b.tabIndex = b.dataset.tab === view ? 0 : -1; }
+  main.replaceChildren(...[text ? search(text) : VIEWS[view](arg)].flat(9).filter(k => k != null && k !== false));
+  const hit = target && document.getElementById("item-" + target);
+  if (hit) { hit.classList.add("hit"); hit.scrollIntoView({ block: "start" }); }
+}
+for (const [key, name] of Object.entries(TABS)) tabs.append(h("button", { role: "tab", "data-tab": key, "aria-controls": "main", onclick: () => { q.value = ""; location.hash === "#" + key ? show() : go(key); } }, name));
+tabs.addEventListener("keydown", e => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key], list = [...tabs.children];
+  if (step) { const next = list[(list.indexOf(document.activeElement) + step + list.length) % list.length]; next.focus(); next.click(); }
+});
+q.addEventListener("input", async () => { show(); if (q.value.trim() && !olderLoaded) { await loadOlder(); show(); } });
+addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  if (e.key === "Escape" && q.value) { q.value = ""; show(); }
+});
+addEventListener("hashchange", () => { q.value = ""; if (!location.hash.startsWith("#item/")) scrollTo(0, 0); show(); });
+show();
+</script>
+</body>
+</html>

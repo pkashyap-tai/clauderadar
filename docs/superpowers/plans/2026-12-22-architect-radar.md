@@ -20,10 +20,10 @@
 - `main` moved during the run: rebase own commit and retry.
 
 ## Tasks
-- [ ] **0. Prove the runner.** Create `main`, make it default, run a scheduled fresh session that pushes a probe file. If it cannot, stop and ask.
-- [ ] **1. Rules.** `radar/model.py` (enums, `canonical_url(url) -> str`), `radar/history.py` (`load_days(root) -> list[dict]`, `find_repeat(item, days) -> str | None`), `radar/validate.py` (`check_item(item, log, days) -> list[str]`, `check_day(day, log, days) -> list[str]`). Tests: 8 items, repeats, unopened source, low scores, missing scale note.
-- [ ] **2. Collection.** `radar/fetch.py` (`fetch(url, log) -> bytes | None`), `radar/collect.py` (`parse(kind, body, source) -> list[dict]`, `collect(...)`), `config/sources.json`. Tests: RSS, Atom, malformed XML, DOCTYPE refused.
-- [ ] **3. Page.** `radar/render.py` (`render(root) -> None`), `radar/template.html`. Tabs: Today, Topics, Build stages, Models, Problems, Weekly, Archive; search across all. Recent 60 days inline, older months in `docs/archive/YYYY-MM.json`. Tests: script-breaking text is escaped, months split.
-- [ ] **4. Publishing.** `radar/publish.py` (`check_paths(paths) -> list[str]`, `publish(root, message)`), `radar/__main__.py` commands, `RUNBOOK.md`. Tests: out-of-scope path refused, diverged `main` recovered against a local bare repo.
-- [ ] **5. First run.** Follow `RUNBOOK.md` for today; check the page in a browser, desktop and phone, light and dark.
-- [ ] **6. Schedule.** 03:40 Asia/Kolkata daily; owner turns on Pages.
+- [x] **0. Prove the runner.** Create `main`, make it default, run a scheduled fresh session that pushes a probe file. If it cannot, stop and ask.
+- [x] **1. Rules.** `radar/model.py` (enums, `canonical_url(url) -> str`), `radar/history.py` (`load_days(root) -> list[dict]`, `find_repeat(item, days) -> str | None`), `radar/validate.py` (`check_item(item, log, days) -> list[str]`, `check_day(day, log, days) -> list[str]`). Tests: 8 items, repeats, unopened source, low scores, missing scale note.
+- [x] **2. Collection.** `radar/fetch.py` (`fetch(url, log) -> bytes | None`), `radar/collect.py` (`parse(kind, body, source) -> list[dict]`, `collect(...)`), `config/sources.json`. Tests: RSS, Atom, malformed XML, DOCTYPE refused.
+- [x] **3. Page.** `radar/render.py` (`render(root) -> None`), `radar/template.html`. Tabs: Today, Topics, Build stages, Models, Problems, Weekly, Archive; search across all. Recent 60 days inline, older months in `docs/archive/YYYY-MM.json`. Tests: script-breaking text is escaped, months split.
+- [x] **4. Publishing.** `radar/publish.py` (`check_paths(paths) -> list[str]`, `publish(root, message)`), `radar/__main__.py` commands, `RUNBOOK.md`. Tests: out-of-scope path refused, diverged `main` recovered against a local bare repo.
+- [x] **5. First run.** Follow `RUNBOOK.md` for today; check the page in a browser, desktop and phone, light and dark.
+- [x] **6. Schedule.** 05:00 Asia/Kolkata, into the dedicated runner session daily; owner turns on Pages.
