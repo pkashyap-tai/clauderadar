@@ -186,6 +186,96 @@
    "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
    "limit": 12,
    "days": 4
+  },
+  {
+   "id": "hf-small-text",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?pipeline_tag=text-generation&num_parameters=min:0,max:9B&sort=trendingScore&limit=40",
+   "prefix": "[Small]",
+   "limit": 8,
+   "days": 30
+  },
+  {
+   "id": "hf-small-vision",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?pipeline_tag=image-text-to-text&num_parameters=min:0,max:9B&sort=trendingScore&limit=40",
+   "prefix": "[Small]",
+   "limit": 8,
+   "days": 30
+  },
+  {
+   "id": "india-sarvamai",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?author=sarvamai&sort=createdAt&direction=-1&limit=6",
+   "prefix": "[India]",
+   "limit": 4,
+   "days": 30
+  },
+  {
+   "id": "india-bharatgenai",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?author=bharatgenai&sort=createdAt&direction=-1&limit=6",
+   "prefix": "[India]",
+   "limit": 4,
+   "days": 30
+  },
+  {
+   "id": "india-soketlabs",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?author=soketlabs&sort=createdAt&direction=-1&limit=6",
+   "prefix": "[India]",
+   "limit": 4,
+   "days": 30
+  },
+  {
+   "id": "india-ai4bharat",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?author=ai4bharat&sort=createdAt&direction=-1&limit=6",
+   "prefix": "[India]",
+   "limit": 4,
+   "days": 30
+  },
+  {
+   "id": "india-krutrim-ai-labs",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?author=krutrim-ai-labs&sort=createdAt&direction=-1&limit=6",
+   "prefix": "[India]",
+   "limit": 4,
+   "days": 30
+  },
+  {
+   "id": "india-corover",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?author=CoRover&sort=createdAt&direction=-1&limit=6",
+   "prefix": "[India]",
+   "limit": 4,
+   "days": 30
+  },
+  {
+   "id": "india-gnani-ai",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?author=gnani-ai&sort=createdAt&direction=-1&limit=6",
+   "prefix": "[India]",
+   "limit": 4,
+   "days": 30
+  },
+  {
+   "id": "india-fractalairesearch",
+   "slot": "models",
+   "kind": "hf_models",
+   "url": "https://huggingface.co/api/models?author=FractalAIResearch&sort=createdAt&direction=-1&limit=6",
+   "prefix": "[India]",
+   "limit": 4,
+   "days": 30
   }
  ]
 }

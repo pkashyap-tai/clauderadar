@@ -129,6 +129,98 @@
    ]
   },
   {
+   "id": "small",
+   "name": "Small models",
+   "entries": [
+    {
+     "model": "Nanbeige4.3-3B",
+     "maker": "Nanbeige (BOSS Zhipin)",
+     "why": "About 3B parameters, built for coding and tool use. Its maker reports it beats every model up to 4B on 41 benchmarks. Apache 2.0.",
+     "evidence_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "LFM3-1.7B",
+     "maker": "Liquid AI",
+     "why": "About 1 GB of memory at 4-bit, 256K context, supports Hindi. For local agents, not complex reasoning. Custom licence: check it first.",
+     "evidence_url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Nemotron 3.5 Bolt E4B",
+     "maker": "NVIDIA",
+     "why": "Gemma 4 E4B tuned for tool use and fast voice or device assistants. 8B parameters, 4B effective. Commercial use allowed.",
+     "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Granite Docling V2 2B",
+     "maker": "IBM",
+     "why": "Turns page images into structured text and tables. IBM reports about 10 pages a second on one H100. Apache 2.0.",
+     "evidence_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "india",
+   "name": "Built in India",
+   "entries": [
+    {
+     "model": "Sarvam-105B-1711",
+     "maker": "Sarvam AI",
+     "why": "105B parameters, 10.3B active. Sarvam reports 79.1 on its Indic suite, level with Gemma 4 31B (78.6) and behind GPT-6 Luna (80.9). Apache 2.0.",
+     "evidence_url": "https://huggingface.co/sarvamai/sarvam-105b-1711",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Sarvam-30B",
+     "maker": "Sarvam AI",
+     "why": "2.4B active parameters, for tighter hardware and voice calls. Covers 22 Indian languages. Apache 2.0.",
+     "evidence_url": "https://huggingface.co/sarvamai/sarvam-30b",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "EKA-1",
+     "maker": "Soket AI",
+     "why": "26.3B parameters, 3.6B active, for maths, code and reasoning. Funded by the IndiaAI Mission. Reinforcement learning is not done yet. Apache 2.0.",
+     "evidence_url": "https://huggingface.co/soketlabs/EKA-1",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Param2-17B Thinking",
+     "maker": "BharatGen",
+     "why": "2.4B active parameters. English, Hindi and 21 more Indian languages, 32K context. Apache 2.0, but you must request access.",
+     "evidence_url": "https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Patram 1.5 7B",
+     "maker": "BharatGen",
+     "why": "Reads scans, forms and tables, and can decline to answer. Built on outside vision and language models. Apache 2.0, access on request.",
+     "evidence_url": "https://huggingface.co/bharatgenai/Patram1.5-7B",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    },
+    {
+     "model": "Param2-Embedding-1.4B",
+     "maker": "BharatGen",
+     "why": "Search embeddings for English and 22 Indian languages, so useful for RAG. BharatGen reports the top Indic MTEB score. Access on request.",
+     "evidence_url": "https://huggingface.co/bharatgenai/Param2-Embedding-1.4B",
+     "open_weights": true,
+     "changed": "2026-12-22"
+    }
+   ]
+  },
+  {
    "id": "ml",
    "name": "ML models",
    "entries": [

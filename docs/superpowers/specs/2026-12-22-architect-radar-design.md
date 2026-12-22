@@ -15,6 +15,7 @@ The owner is an AI Architect. Every morning the radar researches new tools, prac
 - Each day's research is pushed directly to `main`.
 - A hosted HTML page shows all previous days.
 - Coverage: tools, practices, industry needs and problems, LLM releases, strongest LLMs, ML models; across requirements, design, execution, languages/frameworks, deployment and scaling. Agent scalability is always considered.
+- Models are not only frontier ones: small language models and models built in India are covered every day (added 2026-12-22).
 
 ## 3. Non-functional requirements
 | Area | Requirement |
@@ -47,7 +48,7 @@ Verdicts: Adopt, Trial, Assess, Hold.
 **Slots:** 1 Models. 2 Agents and scaling. 3 Tools and languages. 4 Architecture and practices. 5 Deployment and operations. 6 Security and governance. 7 Industry signal. An empty slot goes to the next strongest item from any topic, or stays empty. A day with no strong items says "nothing major".
 
 **Archive page:** all days, newest first, filterable by verdict, slot and build stage.
-**Model board:** strongest LLMs and ML models by use (coding, reasoning, cost, self-hosted), each with evidence and a last-changed date.
+**Model board:** strongest LLMs and ML models by use (coding, reasoning, cost, self-hosted), plus small models and models built in India, each with evidence and a last-changed date.
 **Sunday edition:** adds what moved between verdicts, and a deeper look at one build stage, rotating through all six.
 
 ## 5. Approaches considered
