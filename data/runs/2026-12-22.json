@@ -279,5 +279,47 @@
   "ok": true,
   "status": 200,
   "sha256": "838bcdb3bffcb3a2"
+ },
+ "https://raw.githubusercontent.com/kubernetes/kubernetes/master/CHANGELOG/CHANGELOG-1.38.md": {
+  "at": "2026-12-22T07:58:03+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "b91705b2d4d4f2e3"
+ },
+ "https://raw.githubusercontent.com/kubernetes/website/main/data/releases/schedule.yaml": {
+  "at": "2026-12-22T07:58:04+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "716c6b36bf4faef6"
+ },
+ "https://raw.githubusercontent.com/Azure/AKS/master/CHANGELOG.md": {
+  "at": "2026-12-22T07:58:04+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "815553d288bb6fc2"
+ },
+ "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/": {
+  "at": "2026-12-22T07:58:05+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "9754df816adb8632"
+ },
+ "https://aws.amazon.com/blogs/database/announcing-valkey-9-2-for-amazon-elasticache/": {
+  "at": "2026-12-22T07:58:04+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "4f4ab3805369acd8"
+ },
+ "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/": {
+  "at": "2026-12-22T07:58:05+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7200e5e581df51c8"
+ },
+ "https://raw.githubusercontent.com/google/adk-python/v2.17.0/CHANGELOG.md": {
+  "at": "2026-12-22T07:58:04+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "41462ffc6ddf0e49"
  }
 }

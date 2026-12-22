@@ -20,7 +20,7 @@ The owner is an AI Architect. Every morning the radar researches new tools, prac
 ## 3. Non-functional requirements
 | Area | Requirement |
 |---|---|
-| Brevity | At most 7 items a day, plus an urgent line only when needed |
+| Brevity | At most 12 items a day, of which at most 3 rest on papers alone, plus an urgent line only when needed |
 | Trust | Every item has an https source opened during that run; no source opened, no item |
 | Uniqueness | An item returns only with a stated material change |
 | Timeliness | Scheduled 05:00 IST; normally ready within about 30 minutes **[call]** |
@@ -34,7 +34,7 @@ The owner is an AI Architect. Every morning the radar researches new tools, prac
 | Portability | Daily JSON is the source of truth, so a custom pipeline could replace the runner later |
 
 ## 4. What the owner sees
-**Daily page:** urgent line (rare), then up to 7 items:
+**Daily page:** urgent line (rare), then up to 12 items:
 
     Trial | Deployment, Scaling | Tool X 2.0
     What changed:       one line
@@ -45,7 +45,7 @@ The owner is an AI Architect. Every morning the radar researches new tools, prac
 
 Verdicts: Adopt, Trial, Assess, Hold.
 
-**Slots:** 1 Models. 2 Agents and scaling. 3 Tools and languages. 4 Architecture and practices. 5 Deployment and operations. 6 Security and governance. 7 Industry signal. An empty slot goes to the next strongest item from any topic, or stays empty. A day with no strong items says "nothing major".
+**Slots:** 1 Models. 2 Agentic systems and scaling. 3 Context and caching. 4 Cloud and Kubernetes (AWS, Azure, Google Cloud). 5 Tools and languages. 6 Architecture and practices. 7 Deployment and operations. 8 Boundaries and security. 9 Industry signal. (The owner asked for 3, 4 and boundaries on 2026-12-22.) An empty slot goes to the next strongest item from any topic, or stays empty. A day with no strong items says "nothing major".
 
 **Archive page:** all days, newest first, filterable by verdict, slot and build stage.
 **Model board:** strongest LLMs and ML models by use (coding, reasoning, cost, self-hosted), plus small models and models built in India, each with evidence and a last-changed date.
@@ -89,9 +89,9 @@ Without a profile, fit scores 1 for every item, so ranking rests on the other th
 
 **Proof that a source was opened [call]:** `collect.py` and a small `radar/fetch.py` record URL, time, status and content hash in a run log. Validation requires each item's source to be in that log. Pages that only Claude's web tools can open are allowed but marked "not script-verified" on the page.
 
-**Go deeper [call]:** the next run adds one short follow-up on that item, linked from the original. It is outside the 7 and exempt from the no-repeat rule, at most one a day.
+**Go deeper [call]:** the next run adds one short follow-up on that item, linked from the original. It is outside the 12 and exempt from the no-repeat rule, at most one a day.
 
-**Sunday [call]:** verdict movements and the stage deep-dive are extra to the 7 items, on their own page, about ten minutes to read.
+**Sunday [call]:** verdict movements and the stage deep-dive are extra to the 12 items, on their own page, about ten minutes to read.
 
 **Feedback [call]:** buttons open a prefilled GitHub issue. The job reads only issues written by the repo owner and uses them as scoring hints; everyone else's are ignored.
 
@@ -126,4 +126,4 @@ Without a profile, fit scores 1 for every item, so ranking rests on the other th
 0. Prove the risky parts first: a scheduled fresh session gets this repo and pushes to `main`, and the sources are reachable. If direct push fails, stop and ask the owner; do not work around it.
 1. Schema, history and validation. 2. Rendering and archive. 3. Sources and runbook. 4. Supervised run, Pages, schedule. 5. Model board, Sunday edition, feedback.
 
-**Left to the builder:** visual styling, file-level code structure, the initial source list within the seven slots.
+**Left to the builder:** visual styling, file-level code structure, the initial source list within the slots.

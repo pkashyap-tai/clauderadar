@@ -175,7 +175,7 @@ function item(i, open, number) {
 const list = (items, none) => items.length ? h("div", { class: "items" }, items.map(i => item(i))) : h("p", { class: "empty" }, none);
 
 function plot(items) {
-  const slots = Object.keys(D.slots), short = ["Models", "Agents", "Tools", "Architecture", "Operations", "Security", "Industry"];
+  const slots = Object.keys(D.slots), names = { models: "Models", agents: "Agents", context: "Context", cloud: "Cloud", tools: "Tools", architecture: "Architecture", operations: "Operations", security: "Boundaries", industry: "Industry" }, short = slots.map(s => names[s] || s);
   const C = 200, R = [45, 82, 117, 150], step = 2 * Math.PI / slots.length, at = (r, a) => [C + r * Math.sin(a), C - r * Math.cos(a)];
   const seen = {};
   const svg = h("svg", { viewBox: "0 0 400 400", role: "group", "aria-label": "Today's items by topic and verdict" },

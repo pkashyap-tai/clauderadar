@@ -1,6 +1,6 @@
 # Architect Radar
 
-A short daily radar for an AI Architect: at most 7 items on models, agents, tools, architecture, operations, security and industry, each with a verdict and a next step.
+A short daily radar for an AI Architect: at most 12 items on models, agentic systems, context and caching, cloud and Kubernetes, tools, architecture, operations, boundaries and industry, each with a verdict and a next step.
 
 - **Read it:** `docs/index.html`, hosted at https://pkashyap-tai.github.io/clauderadar/ once GitHub Pages is on (Settings, Pages, Deploy from a branch, `main`, `/docs`).
 - **How a run works:** `RUNBOOK.md`

@@ -8,7 +8,7 @@
 **Spec:** `docs/superpowers/specs/2026-12-22-architect-radar-design.md`
 
 ## Global Constraints
-- At most 7 items a day; every source https and opened in that run.
+- At most 12 items a day (raised from 7 on 2026-12-22); every source https and opened in that run.
 - Runs change only `data/`, `docs/index.html` and `docs/archive/`. Never force-push.
 - A completed day is never overwritten. No personal, client or employer details.
 

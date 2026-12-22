@@ -2,7 +2,7 @@
 import re
 
 from .history import find_repeat, source_ids
-from .model import MAX_ITEMS, SLOTS, STAGES, VERDICTS, canonical_url, is_https
+from .model import MAX_ITEMS, MAX_PAPERS, SLOTS, STAGES, VERDICTS, canonical_url, is_https
 
 LIMITS = {"id": 40, "story_key": 80, "title": 110, "what_changed": 400,
           "why_it_matters": 500, "next_step": 300}
@@ -71,6 +71,13 @@ def check_item(item, log, days):
     return errors
 
 
+def is_paper(item):
+    """True when an item rests on research papers alone."""
+    sources = item.get("sources") if isinstance(item, dict) else None
+    urls = [s.get("url") for s in sources if isinstance(s, dict)] if isinstance(sources, list) else []
+    return bool(urls) and all(is_https(u) and canonical_url(u).startswith("https://arxiv.org/") for u in urls)
+
+
 def check_day(day, log, days):
     if not isinstance(day, dict):
         return ["day: must be an object"]
@@ -84,6 +91,9 @@ def check_day(day, log, days):
         return errors + [f"{k}: must be a list" for k in bad]
     if len(lists["items"]) > MAX_ITEMS:
         errors.append(f"items: at most {MAX_ITEMS}, found {len(lists['items'])}")
+    papers = sum(is_paper(i) for i in lists["items"])
+    if papers > MAX_PAPERS:
+        errors.append(f"items: at most {MAX_PAPERS} may rest on papers alone, found {papers}")
     if len(lists["urgent"]) > 2:
         errors.append("urgent: at most 2")
     if len(lists["followups"]) > 1:

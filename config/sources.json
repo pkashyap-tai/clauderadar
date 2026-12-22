@@ -276,6 +276,131 @@
    "prefix": "[India]",
    "limit": 4,
    "days": 30
+  },
+  {
+   "id": "aws-whats-new",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+   "limit": 25,
+   "days": 2,
+   "prefix": "[AWS]"
+  },
+  {
+   "id": "aws-containers",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://aws.amazon.com/blogs/containers/feed/",
+   "limit": 8,
+   "days": 10,
+   "prefix": "[AWS]"
+  },
+  {
+   "id": "aws-compute",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://aws.amazon.com/blogs/compute/feed/",
+   "limit": 6,
+   "days": 7,
+   "prefix": "[AWS]"
+  },
+  {
+   "id": "aws-database",
+   "slot": "context",
+   "kind": "feed",
+   "url": "https://aws.amazon.com/blogs/database/feed/",
+   "limit": 8,
+   "days": 7,
+   "prefix": "[AWS]"
+  },
+  {
+   "id": "aws-security-blog",
+   "slot": "security",
+   "kind": "feed",
+   "url": "https://aws.amazon.com/blogs/security/feed/",
+   "limit": 10,
+   "days": 5,
+   "prefix": "[AWS]"
+  },
+  {
+   "id": "azure-updates",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
+   "limit": 20,
+   "days": 5,
+   "prefix": "[Azure]"
+  },
+  {
+   "id": "arxiv-serving",
+   "slot": "context",
+   "kind": "feed",
+   "url": "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.DC+AND+all:LLM",
+   "limit": 8,
+   "days": 4
+  },
+  {
+   "id": "pypi-kserve",
+   "slot": "cloud",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/kserve/releases.xml",
+   "limit": 2,
+   "days": 4,
+   "prefix": "kserve"
+  },
+  {
+   "id": "pypi-sglang",
+   "slot": "operations",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/sglang/releases.xml",
+   "limit": 2,
+   "days": 4,
+   "prefix": "sglang"
+  },
+  {
+   "id": "pypi-lmcache",
+   "slot": "context",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/lmcache/releases.xml",
+   "limit": 2,
+   "days": 4,
+   "prefix": "lmcache"
+  },
+  {
+   "id": "pypi-google-adk",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/google-adk/releases.xml",
+   "limit": 2,
+   "days": 4,
+   "prefix": "google-adk"
+  },
+  {
+   "id": "pypi-agent-framework",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/agent-framework/releases.xml",
+   "limit": 2,
+   "days": 4,
+   "prefix": "agent-framework"
+  },
+  {
+   "id": "pypi-strands-agents",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/strands-agents/releases.xml",
+   "limit": 2,
+   "days": 4,
+   "prefix": "strands-agents"
+  },
+  {
+   "id": "pypi-bedrock-agentcore",
+   "slot": "agents",
+   "kind": "feed",
+   "url": "https://pypi.org/rss/project/bedrock-agentcore/releases.xml",
+   "limit": 2,
+   "days": 4,
+   "prefix": "bedrock-agentcore"
   }
  ]
 }

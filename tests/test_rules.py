@@ -101,9 +101,18 @@ class Days(unittest.TestCase):
                             sources=[{"url": url, "label": "x", "opened_via": "web"}]))
         return out
 
-    def test_seven_pass_eight_fail(self):
+    def test_only_three_items_may_rest_on_papers_alone(self):
+        def papers(count):
+            urls = [f"https://arxiv.org/abs/2612.0000{n}" for n in range(count)]
+            items = [item(id=f"p{n}", story_key=f"paper-{n}", sources=[{"url": u, "label": "x", "opened_via": "script"}])
+                     for n, u in enumerate(urls)]
+            return check_day(day(items), {u: {"ok": True} for u in urls}, [])
+        self.assertEqual(papers(3), [])
+        self.assertTrue(any("papers alone" in e for e in papers(4)))
+
+    def test_twelve_pass_thirteen_fail(self):
         self.assertEqual(check_day(day(self.many(7)), LOG, []), [])
-        self.assertTrue(any("at most 7" in e for e in check_day(day(self.many(8)), LOG, [])))
+        self.assertTrue(any("at most 12" in e for e in check_day(day(self.many(13)), LOG, [])))
 
     def test_duplicates_inside_the_day_fail(self):
         two = [item(), item(id="2026-12-22-2")]

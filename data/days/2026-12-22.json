@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "headline": "Agents fail quietly: they trust missing limits, sign steered requests and hide their own bugs.",
+ "headline": "Agents need limits enforced outside the prompt, and Kubernetes 1.38 needs checks before you upgrade.",
  "urgent": [],
  "items": [
   {
@@ -101,7 +101,7 @@
    "id": "2026-12-22-4",
    "story_key": "kv-cache-migration-agents",
    "title": "Passing model memory between agents cuts wait time by up to 81%",
-   "slot": "operations",
+   "slot": "context",
    "stages": [
     "deployment",
     "scaling"
@@ -221,6 +221,161 @@
      "opened_via": "script"
     }
    ]
+  },
+  {
+   "story_key": "kubernetes-1-38",
+   "title": "Kubernetes 1.38 is out: check identity, env files and GPU settings first",
+   "slot": "cloud",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "Released on 16 December. OIDC issuers with RSA keys above 4096 bits stop authenticating, and some malformed env-file lines now stop containers from starting. Device taints for GPUs and other hardware (DRA) are now stable and always on. On Azure AKS, Ubuntu node pools move to Ubuntu 26.04 by default at 1.38.",
+   "why_it_matters": "These fail at login or start-up, not at review time. Stable device taints let you keep workloads off a faulty or reserved GPU without a custom scheduler.",
+   "scale_note": "Custom scheduler plugins need code changes: several plugin interfaces changed. Check this first if you schedule large GPU or agent fleets yourself.",
+   "next_step": "In a test cluster, check OIDC key size, env files and old feature-gate flags, then upgrade. The first patch, 1.38.1, is planned for 12 January.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/master/CHANGELOG/CHANGELOG-1.38.md",
+     "label": "Kubernetes 1.38 changelog",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/kubernetes/website/main/data/releases/schedule.yaml",
+     "label": "Kubernetes release schedule",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/Azure/AKS/master/CHANGELOG.md",
+     "label": "Azure AKS changelog",
+     "opened_via": "script"
+    }
+   ],
+   "id": "2026-12-22-8"
+  },
+  {
+   "story_key": "multi-node-serving-eks",
+   "title": "If a large model fits on one GPU node, copy it rather than split it",
+   "slot": "operations",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "AWS tested vLLM layouts for EKS and SageMaker HyperPod. For DeepSeek-V3, one 8-GPU node gave 98% of the best two-node output. For Kimi K2, which barely fits, two nodes gave 2.9 times the output at 32 requests because one node ran out of cache memory.",
+   "why_it_matters": "Splitting a model that fits doubles GPU cost for almost no gain. What counts as fitting depends on context length and concurrency, not only model size.",
+   "scale_note": "Tested up to 64 requests at once. If you must span nodes, pipeline across nodes and tensor parallel inside each gave 1.4 to 1.6 times the output of tensor parallel across both.",
+   "next_step": "Work out weights plus cache memory at your real context length and peak concurrency before choosing a layout.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+     "label": "AWS Machine Learning Blog",
+     "opened_via": "script"
+    }
+   ],
+   "id": "2026-12-22-9"
+  },
+  {
+   "story_key": "valkey-9-2-elasticache",
+   "title": "Valkey 9.2 on AWS finds hot keys and ranks hybrid search in one command",
+   "slot": "context",
+   "stages": [
+    "design",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "ElastiCache now supports Valkey 9.2. One command fuses keyword and vector results into a single ranking. Another finds overloaded keys without scanning everything. Vectors are stored once instead of twice, so indexes use less memory.",
+   "why_it_matters": "A cache you may already run can serve semantic caching, agent memory and RAG retrieval. That can remove a separate vector store for smaller workloads, at the price of keeping the index in memory.",
+   "scale_note": "One hot key overloads a single node, and adding shards does not help. Shared prompts and session state are likely causes with many agents. Detection is off by default.",
+   "next_step": "Turn on hot key detection in a test cluster, then compare hybrid search with your current retrieval on real queries that contain names and codes.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/database/announcing-valkey-9-2-for-amazon-elasticache/",
+     "label": "AWS Database Blog",
+     "opened_via": "script"
+    }
+   ],
+   "id": "2026-12-22-10"
+  },
+  {
+   "story_key": "enforce-agent-rules-outside-agent",
+   "title": "Enforce agent limits outside the agent, not in its prompt",
+   "slot": "security",
+   "stages": [
+    "requirements",
+    "design"
+   ],
+   "verdict": "assess",
+   "what_changed": "AWS described a boundary model: scope what an agent may reach, give it its own identity, enforce rules at a gateway or sandbox, and record each decision. Two parts are new and in preview: Greenlight, which drafts and checks rules, and IAM identities for agents.",
+   "why_it_matters": "A prompt guides an agent but cannot stop it. A gateway check holds even when a crafted message persuades the agent. The pattern works on any cloud; the AWS products are previews and this is a vendor's own account.",
+   "scale_note": "AWS's arithmetic: at 99.9% accuracy per step, a 1,000-step task with no caught mistakes finishes correctly only about 37% of the time.",
+   "next_step": "Pick one action that cannot be undone. Put a deny-by-default check in front of that tool, outside the agent.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 3
+   },
+   "problem": {
+    "statement": "Rules written in a prompt do not stop an agent from taking a harmful action.",
+    "status": "emerging",
+    "solution": "Policy checks at a tool gateway or sandbox, tied to a separate identity for each agent."
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+     "label": "AWS Machine Learning Blog",
+     "opened_via": "script"
+    }
+   ],
+   "id": "2026-12-22-11"
+  },
+  {
+   "story_key": "google-adk-2-17",
+   "title": "Google ADK 2.17 changes what reaches an agent's context by default",
+   "slot": "agents",
+   "stages": [
+    "execution",
+    "deployment"
+   ],
+   "verdict": "trial",
+   "what_changed": "In Google's Agent Development Kit, files linked by another agent over A2A are now replaced with placeholder text unless you allow them. Live Gemini sessions now receive updated instructions and tools when session state changes. OAuth resume needs a matching state value.",
+   "why_it_matters": "The first change closes a real gap: an outside agent could make your model fetch any address. But agents that rely on file links or fixed instructions may behave differently after a routine upgrade.",
+   "scale_note": "Google reports 9 to 16% less overhead late in multi-agent conversations. No test at 1,000 agents is given.",
+   "next_step": "Before upgrading, list agents that receive files over A2A and set a file policy for each. Pin the version until that is tested.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google/adk-python/v2.17.0/CHANGELOG.md",
+     "label": "Google ADK 2.17.0 changelog",
+     "opened_via": "script"
+    }
+   ],
+   "id": "2026-12-22-12"
   }
  ],
  "followups": [],

@@ -4,11 +4,13 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 
 SLOTS = {
     "models": "Models",
-    "agents": "Agents and scaling",
+    "agents": "Agentic systems and scaling",
+    "context": "Context and caching",
+    "cloud": "Cloud and Kubernetes",
     "tools": "Tools and languages",
     "architecture": "Architecture and practices",
     "operations": "Deployment and operations",
-    "security": "Security and governance",
+    "security": "Boundaries and security",
     "industry": "Industry signal",
 }
 STAGES = {
@@ -20,7 +22,8 @@ STAGES = {
     "scaling": "Scaling",
 }
 VERDICTS = {"adopt": "Adopt", "trial": "Trial", "assess": "Assess", "hold": "Hold"}
-MAX_ITEMS = 7
+MAX_ITEMS = 12
+MAX_PAPERS = 3
 
 _TRACKING = re.compile(r"^(utm_.*|ref|ref_src|fbclid|gclid|mc_[ce]id)$", re.I)
 _PAPER = re.compile(r"^/(?:abs|pdf|html|papers)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?$")
