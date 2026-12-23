@@ -1,0 +1,326 @@
+{
+ "date": "2026-12-24",
+ "headline": "Two tools many teams trust, MongoDB's MCP server and AWS's Lambda deploy action, could expose data or credentials. Both have fixes. Kyverno shows how to keep secrets away from agents.",
+ "urgent": [
+  {
+   "text": "If you run MongoDB's MCP server over HTTP, upgrade to 3.6.0 now. Versions from 3.0.0 let any connected client read other users' exported data.",
+   "sources": [
+    {
+     "url": "https://github.com/mongodb-js/mongodb-mcp-server/security/advisories/GHSA-8rgp-3933-3hp2",
+     "label": "MongoDB MCP Server security advisory",
+     "opened_via": "web"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-24-1",
+   "story_key": "mongodb-mcp-server-cross-user-exports",
+   "title": "MongoDB's MCP server let one user read another user's exports",
+   "slot": "security",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "Versions 3.0.0 up to, but not including, 3.6.0 share one export store when run over HTTP. Any client that can reach the server could list and read other clients' exported data, even from databases it has no login for. Version 3.6.0 fixes it. The default local mode (stdio) is not affected.",
+   "why_it_matters": "Moving an MCP server from one laptop to a shared service turns it into a multi-tenant system. Anything it stores, such as exports, sessions or caches, then needs an owner check on every read.",
+   "scale_note": "The more agents share one server, the more data each could have read. The setting connectionScope: \"global\" still shares exports by design.",
+   "next_step": "Upgrade to 3.6.0. If you cannot, disable the export tool or run one server per user. Then check your other shared MCP servers for stored results.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/mongodb-js/mongodb-mcp-server/security/advisories/GHSA-8rgp-3933-3hp2",
+     "label": "MongoDB MCP Server security advisory",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Local MCP servers are shared over HTTP without checks between users.",
+    "status": "emerging",
+    "solution": "Tie every stored result to the caller that created it, and test access with two users."
+   }
+  },
+  {
+   "id": "2026-12-24-2",
+   "story_key": "aws-lambda-deploy-action-credentials",
+   "title": "AWS Lambda Deploy GitHub Action could leak deployment credentials",
+   "slot": "operations",
+   "stages": [
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "Two flaws affect the action before 1.2.0. Someone who can add files to the build folder could capture the deployment role's temporary AWS credentials through a symbolic link. If the folder holds a Git checkout, the stored GitHub token could end up in the package, readable by anyone with read access to the function.",
+   "why_it_matters": "Build folders are a trust boundary that few teams check. Coding agents that write files into a repository make the first flaw easier to reach, because they are one more author in that folder.",
+   "scale_note": "A shared pipeline template spreads the flaw to every service that uses it. Fix the template first, then find the copies.",
+   "next_step": "Move to aws-actions/aws-lambda-deploy 1.2.0. Deploy only a clean build output folder, and set persist-credentials to false on checkout.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-234-aws/",
+     "label": "AWS security bulletin 2026-234",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-3",
+   "story_key": "kyverno-assistant-openshell-sandbox",
+   "title": "Kyverno runs its AI maintainer in a sandbox that never holds the token",
+   "slot": "agents",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "The CNCF project Kyverno published an assistant for its 333 open pull requests. Code works out the facts, the model judges, and a person confirms each write. It runs in an OpenShell sandbox where the GitHub token is only a placeholder; a proxy adds the real one and refuses merges and deletes.",
+   "why_it_matters": "It is a concrete pattern for agents that read public text. Even if a planted comment fools the model, there is no secret to steal, no open network to send it to, and no permission to merge.",
+   "scale_note": "Unproven at 1,000 agents: it runs on one maintainer's laptop. The token savings idea does carry over, since computed facts are cut to a few thousand tokens before the model reads them.",
+   "next_step": "Take one agent that holds a real token. Move the token to a proxy outside its sandbox, and allow only the paths and methods it needs.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://www.cncf.io/blog/2026/12/23/fighting-maintainer-fatigue-in-kyverno-automation-first-ai-second-and-an-openshell-sandbox-around-it-all/",
+     "label": "CNCF Blog",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "An agent that reads public text also holds powerful credentials.",
+    "status": "emerging",
+    "solution": "Keep the secret outside the sandbox and check every request at a proxy."
+   }
+  },
+  {
+   "id": "2026-12-24-4",
+   "story_key": "gke-1-38-standby-buffers-ubuntu",
+   "title": "GKE 1.38: standby capacity buffers fail on Ubuntu nodes",
+   "slot": "cloud",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "hold",
+   "what_changed": "Google reports that standby capacity buffers do not work properly on Ubuntu nodes running GKE 1.38.0-gke.6567002 or later. There is no fix yet. Google suggests staying on 1.37, using Container-Optimized OS nodes, or using active buffers.",
+   "why_it_matters": "Teams use buffers so that new pods start without waiting for a node. If the buffer fails, you may only notice during a traffic spike, when starts become slow.",
+   "scale_note": "Bursty agent and batch workloads depend on spare nodes most. Active buffers work, but you pay for running nodes while they wait.",
+   "next_step": "Check whether any Ubuntu node pool uses standby buffers. If so, hold it on 1.37, or move that pool to Container-Optimized OS.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://docs.cloud.google.com/release-notes#December_23_2026",
+     "label": "Google Cloud release notes, 23 December",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-5",
+   "story_key": "kueue-karpenter-capacity-check",
+   "title": "Kueue can now wait for real nodes before it starts a GPU job",
+   "slot": "cloud",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "assess",
+   "what_changed": "Kueue 0.21 can ask Karpenter for room and start a job only once Karpenter says that the room exists. Before, Kueue checked only the team's quota, so jobs could start with no nodes to run on. The feature is alpha in both projects and off by default. It needs Karpenter 1.14 or later.",
+   "why_it_matters": "Quota says what a team may use, not what exists. In a multi-worker GPU job, the first workers otherwise sit idle on expensive hardware until the rest arrive.",
+   "scale_note": "Known gap: Karpenter can report room while its nodes are still starting, and it cannot say that capacity will never come. Without a timeout, a job can wait for ever.",
+   "next_step": "Measure how long your GPU jobs hold quota with pods pending. If it is significant, test this in a non-production queue with a timeout set.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/",
+     "label": "Kubernetes Blog",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "GPU jobs start before their nodes exist and block the queue.",
+    "status": "emerging",
+    "solution": "Admit a job only after the autoscaler confirms capacity."
+   }
+  },
+  {
+   "id": "2026-12-24-6",
+   "story_key": "elasticache-scale-on-network",
+   "title": "A cache can run out of network while its CPU looks idle",
+   "slot": "context",
+   "stages": [
+    "scaling",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "AWS showed how to scale ElastiCache for Valkey or Redis on your own metric, using outbound network use per node. The built-in options follow only CPU and memory. The sample sends the busiest node's figure to CloudWatch every minute through a small Lambda function.",
+   "why_it_matters": "Large values, such as agent sessions, long context or retrieved documents, can fill a node's bandwidth before CPU moves. The cache then slows down while its dashboards look healthy.",
+   "scale_note": "Choose a metric that halves when you double the shards; a cluster total does not, and causes endless scaling. Adding shards will not fix one hot key.",
+   "next_step": "Plot network use as a share of baseline for each cache node over a week. If it peaks before CPU, scale on it, quickly out and slowly in.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/database/auto-scale-amazon-elasticache-for-valkey-and-redis-oss-on-custom-metrics/",
+     "label": "AWS Database Blog",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-7",
+   "story_key": "llm-judge-panels-shared-bias",
+   "title": "When AI judges agree, they may share the same mistake",
+   "slot": "architecture",
+   "stages": [
+    "requirements",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "A study of six AI judges on seven benchmarks found that they agree with each other more than with people. On five of the seven, 19 to 48% of what the judges shared was not explained by human preference. Five common fixes did not reduce this consistently.",
+   "why_it_matters": "Many teams add more judges to make evals safer. If the judges share a bias, a bigger panel gives more confidence, not more truth. Agreement between models is not proof of quality.",
+   "scale_note": "The more output you score automatically, the further a shared bias spreads before a person sees it. The study assumes that human raters share no bias of their own.",
+   "next_step": "Have people score a sample of 50 outputs. Compare them with your judges, and look first at cases where all judges agree and people do not.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.36354",
+     "label": "arXiv 2612.36354",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Teams trust AI judges because the judges agree with one another.",
+    "status": "emerging",
+    "solution": "Calibrate against a regular human sample, and track shared errors as well as agreement."
+   }
+  },
+  {
+   "id": "2026-12-24-8",
+   "story_key": "agentguard-task-scoped-authority",
+   "title": "Limiting an agent to its current task stops injection, but costs time",
+   "slot": "security",
+   "stages": [
+    "design"
+   ],
+   "verdict": "assess",
+   "what_changed": "AgentGuard gives an agent standing rights, then narrows them to the current task with a policy checked outside the model. On the AgentDojo benchmark, across six models, it cut successful injection attacks at the tool boundary to near zero. Useful work stayed within one point of the unprotected agent.",
+   "why_it_matters": "It does not try to spot bad text. It limits what can happen when bad text gets through, which is a stronger design. The policy comes from a list the operator defines, not free text from a model.",
+   "scale_note": "The price is high: episodes took 5.6 times as long. For many short tasks that is too slow, so reserve it for actions that move money, data or permissions.",
+   "next_step": "For one risky tool, write down the least access each task type needs. Enforce that with fixed rules first, before generating policies.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.36688",
+     "label": "arXiv 2612.36688",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-9",
+   "story_key": "nvidia-dory-2-4b-looped-model",
+   "title": "A 4B model from NVIDIA lets you choose how hard it thinks per request",
+   "slot": "models",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "Dory2.0 4B can run its middle layers one to four times for each request, using the same weights. NVIDIA reports that going from one to four loops lifts SWE-bench Verified from 47.1 to 65.5. It has a 256K context, is English only, and allows commercial use.",
+   "why_it_matters": "Today you route easy and hard requests to different models. One small model with an effort dial means one thing to deploy, cache and test. All scores come from NVIDIA itself.",
+   "scale_note": "With the last-loop cache setting, attention cache memory stays the same at any loop count, so more requests fit on one GPU. Compute per token still rises with each loop.",
+   "next_step": "Wait for support in a normal vLLM release; today it needs a separate branch. Then compare two loops with your current small model on your own tasks.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+     "label": "NVIDIA model card",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-10",
+   "story_key": "agent-skill-licensing",
+   "title": "85.7% of public agent skills state no licence, a large study finds",
+   "slot": "industry",
+   "stages": [
+    "requirements"
+   ],
+   "verdict": "assess",
+   "what_changed": "Researchers analysed about 942,000 agent skills. 85.7% state no licence, and 22% of licensed ones state it outside the field that installers read. Among the 1,000 most-installed licensed skills, 7.3% of pairs cannot be used together in a closed commercial service.",
+   "why_it_matters": "Skills are now part of your software supply chain, with none of the licence checks that packages have. Without a licence you may have no right to use or change a skill in a product.",
+   "scale_note": "One shared skill can reach every agent and product that loads it. One in 17 skills with several versions also changed its licensing, so record the version you approved.",
+   "next_step": "Add source, version and licence to your internal skill list. Block skills with no licence from anything you ship to customers.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.36540",
+     "label": "arXiv 2612.36540",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Teams ship agent skills without knowing if they are allowed to.",
+    "status": "emerging",
+    "solution": "Treat skills like packages, with a licence check before approval."
+   }
+  }
+ ],
+ "followups": [],
+ "status": "complete",
+ "dropped": 0,
+ "generated_at": "2026-12-23T23:33:29+00:00",
+ "sources_total": 57,
+ "failures": []
+}

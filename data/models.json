@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "note": "A starting shortlist, not a benchmark of our own. Several scores come from a vendor comparing itself with rivals, so test on your own work.",
  "groups": [
   {
@@ -171,6 +171,14 @@
      "evidence_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
      "open_weights": true,
      "changed": "2026-12-22"
+    },
+    {
+     "model": "Nemotron Labs Dory2.0 4B",
+     "maker": "NVIDIA",
+     "why": "4B parameters, 256K context, English. Effort is adjustable per request. NVIDIA reports 65.5 on SWE-bench Verified at four loops. Commercial use allowed.",
+     "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+     "open_weights": true,
+     "changed": "2026-12-24"
     }
    ]
   },
@@ -225,6 +233,14 @@
      "evidence_url": "https://huggingface.co/bharatgenai/Param2-Embedding-1.4B",
      "open_weights": true,
      "changed": "2026-12-22"
+    },
+    {
+     "model": "AyurParam2 research preview",
+     "maker": "BharatGen",
+     "why": "17B parameters, English and Hindi, for questions about Ayurveda. A new research preview; we found no test results yet. Apache 2.0, access on request.",
+     "evidence_url": "https://huggingface.co/bharatgenai/AyurParam2-research-preview",
+     "open_weights": true,
+     "changed": "2026-12-24"
     }
    ]
   },
