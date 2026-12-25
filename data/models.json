@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-26",
  "note": "A starting shortlist, not a benchmark of our own. Several scores come from a vendor comparing itself with rivals, so test on your own work.",
  "groups": [
   {
@@ -133,6 +133,14 @@
      "evidence_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
      "open_weights": true,
      "changed": "2026-12-22"
+    },
+    {
+     "model": "Hy4.1 flash",
+     "maker": "Tencent",
+     "why": "220B parameters, about 12B active, 1M context, text and images. Tencent reports 74.9% on OSWorld 2.1. Licence adds terms for large commercial services.",
+     "evidence_url": "https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md",
+     "open_weights": true,
+     "changed": "2026-12-26"
     }
    ]
   },
@@ -179,6 +187,14 @@
      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
      "open_weights": true,
      "changed": "2026-12-24"
+    },
+    {
+     "model": "Neutrino-2",
+     "maker": "Fermion Research",
+     "why": "26B parameters in 4.8 GB, for a 16 GB laptop. The maker reports 87.0% on nine tests, against 88.0% for the original. Needs its own runtime. Community licence.",
+     "evidence_url": "https://huggingface.co/FermionResearch/Neutrino-2",
+     "open_weights": true,
+     "changed": "2026-12-26"
     }
    ]
   },

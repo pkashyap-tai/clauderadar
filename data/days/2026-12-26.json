@@ -1,0 +1,409 @@
+{
+ "date": "2026-12-26",
+ "headline": "A planted backdoor in anacron and an open door in Vite dev servers both need a check today. Two studies also warn that passing checks do not prove AI output is right, and that agents can recover facts you deleted.",
+ "urgent": [
+  {
+   "text": "If you run Ubuntu 26.10 or anacron 2.3-46 to 2.3-53, update it now. Those versions hold a backdoor that runs as root (CVE-2026-159651). Ubuntu 26.04 LTS and older are not affected.",
+   "sources": [
+    {
+     "url": "https://ubuntu.com/security/CVE-2026-159651",
+     "label": "Ubuntu security notice for CVE-2026-159651",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "text": "If any Vite dev server is open to your network with --host, update Vite now. A web request can read its files and run code (CVE-2026-140097).",
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+     "label": "GitHub advisory for Vite",
+     "opened_via": "web"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-26-1",
+   "story_key": "anacron-backdoor-2026",
+   "title": "A backdoor sat in the anacron job scheduler and ran as root",
+   "slot": "security",
+   "stages": [
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "Anacron versions 2.3-46 to 2.3-53 contain a planted backdoor (CVE-2026-159651). It runs as root by default when a file in /tmp matches a secret hash. Ubuntu 26.10 is affected and fixed in 2.3-50ubuntu1.1; Ubuntu 26.04 LTS and older are not. The upstream fix is 2.3-53.1.",
+   "why_it_matters": "This was not a coding mistake. Someone put it in a trusted package. Using it generally needs local access, and perhaps only its author knows the right file. Even so, a sandbox or build machine lets other people's code write to /tmp.",
+   "scale_note": "Base images spread the package to every machine built from them. Long-term support releases were safe here because they move slowly.",
+   "next_step": "List the anacron version on Linux hosts, developer machines and base images. Update any in the affected range, and prefer LTS bases for servers.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://ubuntu.com/security/CVE-2026-159651",
+     "label": "Ubuntu security notice for CVE-2026-159651",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Trusted system packages can carry planted code for a long time.",
+    "status": "emerging",
+    "solution": "Keep a package inventory for every image, so you can find a bad version in minutes."
+   }
+  },
+  {
+   "id": "2026-12-26-2",
+   "story_key": "vite-dev-server-rce",
+   "title": "Vite dev servers open to the network can be taken over",
+   "slot": "tools",
+   "stages": [
+    "execution",
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "CVE-2026-140097 lets a crafted web request read files and run code on a Vite dev server. Only servers opened to the network with --host or server.host are affected. Fixes are 8.3.7, 8.2.5, 8.1.7, 7.3.8 and 6.4.6. GitHub's page puts the estimated chance of exploitation at 59%.",
+   "why_it_matters": "Preview servers in containers, cloud workspaces and agent sandboxes often use --host so that a person can see the app. The project folder next to it may hold API keys, which this flaw can read.",
+   "scale_note": "Every agent session that starts its own preview adds another open server. Old templates keep creating vulnerable ones.",
+   "next_step": "Update Vite in your templates and sandbox images first. Put previews behind a login proxy, and keep real keys out of the project folder.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+     "label": "GitHub advisory for Vite",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Agents and developers expose dev servers that were never built for open networks.",
+    "status": "emerging",
+    "solution": "Bind to localhost and publish previews only through an authenticated proxy."
+   }
+  },
+  {
+   "id": "2026-12-26-3",
+   "story_key": "kubeflow-model-registry-cross-tenant",
+   "title": "Kubeflow Model Registry let any pod change another team's models",
+   "slot": "cloud",
+   "stages": [
+    "deployment",
+    "design"
+   ],
+   "verdict": "hold",
+   "what_changed": "CVE-2026-63631 affects versions before 0.3.11, scored 9.9 out of 10. The supplied Istio rule accepted any request with an Authorization header and never checked the token. Any pod in the same service mesh could read or change another team's registered models.",
+   "why_it_matters": "The serious case is a changed model address: the serving system could then load an attacker's model. A model registry is part of your release path, so it needs the same protection as a container registry.",
+   "scale_note": "Shared machine learning platforms are most exposed, since one low-value pod could reach every team's models.",
+   "next_step": "Upgrade to 0.3.11. Then check your own Istio rules: allow named callers only, and add RequestAuthentication so that tokens are truly verified.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-r7g8-78wq-m666",
+     "label": "GitHub advisory for Kubeflow",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Shared AI platforms trust a header's presence instead of checking who is calling.",
+    "status": "emerging",
+    "solution": "Verify the token, restrict callers by identity, and sign model files."
+   }
+  },
+  {
+   "id": "2026-12-26-4",
+   "story_key": "circleci-mcp-shared-token",
+   "title": "CircleCI MCP server could run pipelines for anyone who reached it",
+   "slot": "security",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "CVE-2026-95858 affects versions 0.16.1 to 0.19.1 when run remotely with REQUIRE_REQUEST_TOKEN=false. The server holds one CircleCI token, listens on all network addresses, and let callers use it with no login. That includes running any pipeline. Version 0.19.2 fixes it. The default setting is safe.",
+   "why_it_matters": "A shared token turns the server into an open door to your build system, with its secrets and cloud identity. Teams choose this mode for convenience, so that users need no token of their own.",
+   "scale_note": "One shared server means one token with everyone's rights, and logs that cannot tell you who did what.",
+   "next_step": "Upgrade to 0.19.2 and keep REQUIRE_REQUEST_TOKEN=true. Search your other MCP servers for a single stored token used on behalf of every caller.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+     "label": "GitHub advisory for CircleCI MCP server",
+     "opened_via": "web"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-5",
+   "story_key": "opentelemetry-context-lost-at-brokers",
+   "title": "Tracing often breaks at the message queue, and nothing reports it",
+   "slot": "operations",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "Signadot tested nine OpenTelemetry setups in eight languages with Kafka and RabbitMQ. Eight wrote the trace details into messages. But five lost the trace, the tenant details or both on the receiving side. Python with Kafka is one of them. Only Java and Node.js passed with no code changes.",
+   "why_it_matters": "Agent systems use queues for long jobs. If the link breaks there, you cannot follow one user request, its cost or its tenant from end to end. The dashboard still looks fine, because it shows a new trace.",
+   "scale_note": "More agents and queues mean more breaks. The test calls straight from the message handler; passing work to a background thread can lose the details even in setups that passed.",
+   "next_step": "Send one test message with a known trace ID and tenant to each consumer. Log the headers of its next call. If they differ, extract the context by hand in the handler.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/",
+     "label": "CNCF Blog",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Requests that pass through a queue lose their trace and tenant without warning.",
+    "status": "emerging",
+    "solution": "Add an automated test that checks trace headers after every queue."
+   }
+  },
+  {
+   "id": "2026-12-26-6",
+   "story_key": "agent-memory-deletion-residue",
+   "title": "Deleting a fact from agent memory may not make the agent forget it",
+   "slot": "context",
+   "stages": [
+    "requirements",
+    "design"
+   ],
+   "verdict": "trial",
+   "what_changed": "Researchers tested deletion on 200 fictional users. Removing a fact and everything derived from it cleared every copy. But when one remaining note named a well-known landmark, the reader could still guess the deleted city in 98.5% of requests. Rebuilt summaries sometimes wrote the city back.",
+   "why_it_matters": "Agent memory is not one row in a table. It becomes summaries, indexes and conclusions. If a user has a legal right to deletion, you must decide whether related notes that reveal the fact also go.",
+   "scale_note": "Each summary adds another place to clean. The study used one 27B model and a hard case by design, so treat 98.5% as a warning, not an average.",
+   "next_step": "Record which entries each summary came from, so that a delete can reach them all. Then test it: delete a fact, and ask the agent to guess it.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.41075",
+     "label": "arXiv 2612.41075",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Agents can work out facts that a user asked them to delete.",
+    "status": "emerging",
+    "solution": "Track where each memory came from, and test deletion by asking for the deleted fact."
+   }
+  },
+  {
+   "id": "2026-12-26-7",
+   "story_key": "automated-gates-miss-meaning",
+   "title": "Automated checks caught bad format but almost no wrong facts",
+   "slot": "architecture",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "Researchers studied an AI system that writes market reports with automatic checks between steps. The checks caught 629 of 691 planted errors of form, but only 3 of 2,862 errors of meaning, such as a wrong unit or a source on the wrong claim. Two reports that passed every blocking check held 46 confirmed errors.",
+   "why_it_matters": "A green pipeline shows that the output has the right shape, not that it is right. Separate AI auditors found those errors using under 1% of the tokens of the run they checked.",
+   "scale_note": "Longer pipelines add more green ticks and more false comfort. This is one system and a small number of runs, and AI models confirmed the errors.",
+   "next_step": "Name each check for what it compares. Feed it known bad input to see what it misses, then add one audit that compares claims with their sources.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.40769",
+     "label": "arXiv 2612.40769",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Teams read passing checks as proof that an AI result is correct.",
+    "status": "emerging",
+    "solution": "Keep format checks, and add an independent audit of claims against sources."
+   }
+  },
+  {
+   "id": "2026-12-26-8",
+   "story_key": "spec-decay-openspec",
+   "title": "In spec-driven projects, code drifts away from the spec",
+   "slot": "architecture",
+   "stages": [
+    "requirements",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "A study followed 257 projects that build from written specs with coding agents. When a linked test was edited later, AI judges said the edit contradicted the spec in 10.1% of cases in Python and TypeScript. A manual check suggests about 61% of those are real. In 69.8% of cases the spec was never corrected.",
+   "why_it_matters": "In spec-driven work the spec is input for the next agent. An outdated one is worse than none, because the agent may faithfully rebuild the old behaviour.",
+   "scale_note": "Drift builds up with each change. Java projects showed no contradictions of this kind, so the rate depends on the project.",
+   "next_step": "Link each spec scenario to its test. If a pull request changes that test, require the spec to change in the same commit, or a note saying why not.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.40537",
+     "label": "arXiv 2612.40537",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Specs go out of date while agents keep building from them.",
+    "status": "emerging",
+    "solution": "Check in the pipeline that a changed test also updates its linked spec."
+   }
+  },
+  {
+   "id": "2026-12-26-9",
+   "story_key": "zuora-open-model-from-traces",
+   "title": "Zuora trained an open model to match its production agent",
+   "slot": "agents",
+   "stages": [
+    "design",
+    "execution",
+    "scaling"
+   ],
+   "verdict": "assess",
+   "what_changed": "Zuora's incident agent runs on Claude Sonnet 4.5. It tuned the open Qwen3.6-27B model to do the same job, using production traces and no human labels. In live shadow tests, it caught 93.3% of the serious incidents that the production agent found, up from 45.3%. AWS co-wrote the post.",
+   "why_it_matters": "The first step matters most: they rebuilt past sessions as a test environment that can be replayed. Improving the prompt alone gave a large gain, with no training. The score measures agreement with Sonnet, not the truth.",
+   "scale_note": "At 80 to 100 alerts a day, this is a small workload. The results table shows only caught incidents, not false alarms, so ask for both before you copy it.",
+   "next_step": "Save full traces of one agent, tool results included, so that you can replay them. Try a better prompt on that replay before you consider training.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+     "label": "AWS Machine Learning Blog",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-10",
+   "story_key": "vllm-0-36",
+   "title": "vLLM 0.36 brings smaller caches, and some settings now fail at startup",
+   "slot": "operations",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "assess",
+   "what_changed": "The new release adds a 4-bit format for the context cache, more ways to move that cache to CPU memory or disk, and Anthropic-style API endpoints in its Rust frontend. Using LoRA together with expert load balancing (EPLB) now stops the server at startup. It also includes several security fixes.",
+   "why_it_matters": "A smaller cache lets one GPU hold more or longer sessions, which matters for agents. The new endpoints can make it easier to point Claude-style clients at a model you host.",
+   "scale_note": "Lower precision can change answers. Compare quality as well as speed before you switch the cache format in production.",
+   "next_step": "Test the upgrade with your exact startup flags. If you call LLM(chat_template=...), plan to move to ChatTemplateConfig, as the old form is deprecated.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+     "label": "vLLM 0.36.0 release notes",
+     "opened_via": "web"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-11",
+   "story_key": "spire-1-17-p384-default",
+   "title": "SPIRE 1.17 changes its default signing key, which can break logins later",
+   "slot": "cloud",
+   "stages": [
+    "deployment"
+   ],
+   "verdict": "trial",
+   "what_changed": "SPIRE gives services an identity they can prove. Version 1.17.0 now signs with P-384 keys by default instead of P-256, so tokens change from ES256 to ES384. The change arrives when keys rotate, not when you upgrade. Setups that name a key type keep it.",
+   "why_it_matters": "A service that accepts only ES256 works after the upgrade, then fails at the first new token. The cause is easy to miss, because the upgrade may be days old by then.",
+   "scale_note": "The more services check these tokens, the more likely it is that one accepts only the old kind. The same list will help with a later move to post-quantum keys.",
+   "next_step": "Before upgrading, set jwt_key_type to ec-p256. Confirm that every service accepts ES384, then remove the setting in a planned change.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
+     "label": "CNCF Blog",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/spiffe/spire/v1.17.0/CHANGELOG.md",
+     "label": "SPIRE 1.17.0 changelog",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-12",
+   "story_key": "neutrino-2-laptop-model",
+   "title": "A 26B reasoning model squeezed into 4.8 GB runs on a laptop",
+   "slot": "models",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "Fermion Research compressed Inkling-2-Mini from 19.5 GB to 4.8 GB. It reports an average of 87.0% on nine tests, against 88.0% for the original, and about 100 tokens a second on a 16 GB MacBook Air. All figures come from the maker.",
+   "why_it_matters": "Private data could stay on the device with a fairly capable model. But the average hides a loss: on GPQA, a hard science test, it fell from 85.6% to 78.8%.",
+   "scale_note": "It uses the maker's own runtime and file format, not standard vLLM or llama.cpp files. That ties you to one supplier if you roll it out to many laptops.",
+   "next_step": "Read its community licence before any product use. Then test it on your hardest tasks, not average ones, next to a standard small model.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://huggingface.co/FermionResearch/Neutrino-2/raw/main/README.md",
+     "label": "Neutrino-2 model card",
+     "opened_via": "script"
+    }
+   ]
+  }
+ ],
+ "followups": [],
+ "status": "complete",
+ "dropped": 0,
+ "generated_at": "2026-12-25T23:35:15+00:00",
+ "sources_total": 57,
+ "failures": []
+}
