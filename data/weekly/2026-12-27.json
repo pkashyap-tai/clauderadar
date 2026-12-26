@@ -1,0 +1,64 @@
+{
+ "title": "Deploying agents: what this week taught us about boundaries",
+ "stage": "deployment",
+ "takeaway": "This week, the weak point was rarely the model. It was the deployment around it: shared servers with one powerful login, containers treated as walls, and patches that reach some clusters but not all.",
+ "sections": [
+  {
+   "heading": "Shared servers need a login for each user",
+   "text": "MongoDB, CircleCI and Atlassian MCP servers all had flaws this week that share one pattern. A tool that is safe on one laptop was put on the network, where every caller used the same stored rights or the same storage. Before you share an MCP server, answer two questions. Who is calling? Whose rights does the call use? If the answer to the second is \"the server's\", you have given everyone the same key."
+  },
+  {
+   "heading": "A container is not a wall, and nor is a namespace",
+   "text": "A Linux kernel flaw let code leave a normal container. A Kubernetes flaw let a user leave a namespace through the control plane. An agent sandbox had a login that could be skipped. Use layers. Run code you did not write in a stronger sandbox such as gVisor. Keep real keys outside it, as Kyverno does with a proxy. Give untrusted tenants a separate cluster when the damage would be serious."
+  },
+  {
+   "heading": "Know what you run, and how fast you can patch it",
+   "text": "Fixes this week touched the kernel, Kubernetes, Node.js, Vite, anacron and several MCP servers. Fairwinds shows what good looks like: a list of parts for each cluster, a test stage, then production in about a day and a half. For example, ask your team today which images contain Node.js 26. If the answer takes more than an hour, start with the inventory."
+  },
+  {
+   "heading": "Plan for the model to go away",
+   "text": "Claude Opus 4.1 leaves Bedrock on 8 January, and many open models leave on 30 March. Treat a model name as a setting, not as code. Keep a test set for each use, so that you can move to a new model in days. Include fallback routes, because a fallback to a retired model fails when you need it most."
+  },
+  {
+   "heading": "Size for busy moments, not averages",
+   "text": "AWS found that one node per copy is best when the model and its cache fit. Another study found that a short burst of agents can leave a server stuck after the burst ends. So size for real context length and peak sessions, and limit new sessions before the cache is full. Test the recovery as well as the peak."
+  },
+  {
+   "heading": "A short checklist for next week",
+   "text": "1. List your shared MCP servers and whose rights each one uses. 2. Upgrade Kubernetes control planes and GKE nodes. 3. Move untrusted agent code into a stronger sandbox. 4. Search for models that retire before April. 5. Run one burst test, and check that the service recovers."
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://github.com/kubernetes/kubernetes/issues/144790",
+   "label": "Kubernetes security issue 144790",
+   "opened_via": "web"
+  },
+  {
+   "url": "https://github.com/advisories/GHSA-phf3-hfc9-3jh6",
+   "label": "GitHub advisory for AIO Sandbox",
+   "opened_via": "web"
+  },
+  {
+   "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+   "label": "AWS Machine Learning Blog",
+   "opened_via": "script"
+  },
+  {
+   "url": "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/",
+   "label": "CNCF Blog",
+   "opened_via": "script"
+  },
+  {
+   "url": "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/",
+   "label": "Kubernetes Blog",
+   "opened_via": "script"
+  },
+  {
+   "url": "https://github.com/advisories/GHSA-wrhw-j3f9-8vc6",
+   "label": "GitHub advisory for the Atlassian MCP server",
+   "opened_via": "web"
+  }
+ ],
+ "date": "2026-12-27"
+}

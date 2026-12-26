@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "note": "A starting shortlist, not a benchmark of our own. Several scores come from a vendor comparing itself with rivals, so test on your own work.",
  "groups": [
   {
@@ -141,6 +141,14 @@
      "evidence_url": "https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md",
      "open_weights": true,
      "changed": "2026-12-26"
+    },
+    {
+     "model": "Ling-3.3-flash",
+     "maker": "inclusionAI",
+     "why": "560B parameters, 25B active, 1M context, text, image and video. The maker lists 41 on the Artificial Analysis index, up from 30. MIT licence. Needs eight large GPUs.",
+     "evidence_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/main/README.md",
+     "open_weights": true,
+     "changed": "2026-12-27"
     }
    ]
   },
@@ -257,6 +265,22 @@
      "evidence_url": "https://huggingface.co/bharatgenai/AyurParam2-research-preview",
      "open_weights": true,
      "changed": "2026-12-24"
+    },
+    {
+     "model": "Indic-Transcribe-core",
+     "maker": "Bodhan AI",
+     "why": "1.2B speech model for 25 languages and mixed speech. Bodhan reports 8.7% word errors, against 10.7% for Saaras V3. Own licence, access on request.",
+     "evidence_url": "https://huggingface.co/bodhan-ai/indic-transcribe-core",
+     "open_weights": true,
+     "changed": "2026-12-27"
+    },
+    {
+     "model": "IndicOCR",
+     "maker": "Bodhan AI",
+     "why": "Under 1B parameters. Reads printed pages in English and 22 Indian languages, and handwriting in 13. Own licence, access on request.",
+     "evidence_url": "https://huggingface.co/bodhan-ai/indic-ocr",
+     "open_weights": true,
+     "changed": "2026-12-27"
     }
    ]
   },

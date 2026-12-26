@@ -1,0 +1,406 @@
+{
+ "date": "2026-12-27",
+ "headline": "A Kubernetes flaw can turn access to one namespace into control of the whole cluster, and an agent sandbox lets strangers in with no fix yet. Three studies show how agents lose meaning, permission and context.",
+ "urgent": [
+  {
+   "text": "If users or agents can create objects in your Kubernetes cluster, upgrade the control plane now (CVE-2026-126533). Fixes are 1.37.4, 1.36.8 and 1.35.12, or the patched version from your cloud provider.",
+   "sources": [
+    {
+     "url": "https://github.com/kubernetes/kubernetes/issues/144790",
+     "label": "Kubernetes security issue 144790",
+     "opened_via": "web"
+    }
+   ]
+  },
+  {
+   "text": "If you run AIO Sandbox, take it off any reachable network now. Its login can be skipped (CVE-2026-147579), and we found no fixed version.",
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-phf3-hfc9-3jh6",
+     "label": "GitHub advisory for AIO Sandbox",
+     "opened_via": "web"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-27-1",
+   "story_key": "kubernetes-garbage-collector-token-leak",
+   "title": "A Kubernetes flaw can turn one namespace into control of the whole cluster",
+   "slot": "security",
+   "stages": [
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "CVE-2026-126533 lets a user who can create objects in one namespace trick the garbage collector into sending its access token to them. That token can read, change and delete almost anything, Secrets included. Fixes are Kubernetes 1.37.4, 1.36.8 and 1.35.12. Managed services publish their own patched versions.",
+   "why_it_matters": "Many platforms give each team or agent a namespace and treat it as a wall. This goes round that wall through the control plane, so a stronger sandbox such as gVisor does not help.",
+   "scale_note": "The risk grows with the number of teams, build jobs and agents that can create objects. Older, unsupported versions are affected as well.",
+   "next_step": "Upgrade the control plane; nodes can wait for this one. Until then, apply the two admission policies in the advisory, starting in audit mode.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/kubernetes/kubernetes/issues/144790",
+     "label": "Kubernetes security issue 144790",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Teams use namespaces as a security boundary between tenants and agents.",
+    "status": "emerging",
+    "solution": "Give untrusted tenants their own cluster, and limit who can create objects in shared ones."
+   }
+  },
+  {
+   "id": "2026-12-27-2",
+   "story_key": "aio-sandbox-auth-bypass",
+   "title": "AIO Sandbox for agents lets strangers in, and we found no fix",
+   "slot": "agents",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "CVE-2026-147579 affects AIO Sandbox up to 1.11.0, the latest release we could find. Adding a short ending such as ?x=.json to a web request skips the API key check. An outsider can then read files and open a shell with a path to root. The advisory lists no fixed version.",
+   "why_it_matters": "A sandbox protects you from the agent, but its control address must also be protected from everyone else. Here a rule meant for image and script files opened the door to the shell.",
+   "scale_note": "Platforms that start one sandbox per task multiply the open doors. Any keys passed into the sandbox can be read too.",
+   "next_step": "Find any AIO Sandbox your network can reach. Put it on a private network behind your own login, and replace keys that were inside an exposed one.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-phf3-hfc9-3jh6",
+     "label": "GitHub advisory for AIO Sandbox",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Agent sandboxes expose control addresses with weak login checks.",
+    "status": "emerging",
+    "solution": "Never publish the sandbox's own port; reach it only through a gateway you control."
+   }
+  },
+  {
+   "id": "2026-12-27-3",
+   "story_key": "mcp-atlassian-auth-bypass",
+   "title": "Atlassian MCP server accepted any token, or none at all",
+   "slot": "security",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "In mcp-atlassian before 0.22.0, anyone who could reach the server over HTTP could read and write Jira and Confluence with the server's own account (CVE-2026-77244, scored 10 out of 10). A later flaw, listed as fixed in 0.24.1, could send its token to an outside host. Version 0.25.0 came out on 26 December.",
+   "why_it_matters": "This is a community project, and a common way to connect agents to company knowledge. This is the third MCP server this week where a shared HTTP setup exposed one powerful account.",
+   "scale_note": "A single shared server puts every project it can see at risk, and the audit log shows only the server's account.",
+   "next_step": "Upgrade to the latest version. Check whether yours runs over HTTP with one stored token. If so, move to a login per user, or keep it on localhost.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-wrhw-j3f9-8vc6",
+     "label": "GitHub advisory: login bypass",
+     "opened_via": "web"
+    },
+    {
+     "url": "https://github.com/advisories/GHSA-gvmf-84xp-5c4j",
+     "label": "GitHub advisory: token leak",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Shared MCP servers act with one powerful account for every caller.",
+    "status": "emerging",
+    "solution": "Check each user's identity at the server and call the target system with that user's rights."
+   }
+  },
+  {
+   "id": "2026-12-27-4",
+   "story_key": "proxmox-spiceterm-host-root",
+   "title": "Proxmox: console access to one container can become root on the host",
+   "slot": "cloud",
+   "stages": [
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "CVE-2026-157312 is a memory flaw in spiceterm, the Proxmox VE console helper, before 3.4.3. A user who holds only the VM.Console permission can send a crafted message and run commands as root on the host. It is rated critical, at 9.4 out of 10.",
+   "why_it_matters": "Console access looks harmless, so it is often given to developers and customers. Private AI labs also run GPU and agent machines on Proxmox, where a host holds many workloads.",
+   "scale_note": "One host means every virtual machine on it. The more people have console rights, the more ways in.",
+   "next_step": "Update spiceterm to 3.4.3 or later on every node. Until then, remove VM.Console from anyone who does not need it.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-3c7h-xfmm-jj3c",
+     "label": "GitHub advisory for Proxmox spiceterm",
+     "opened_via": "web"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-5",
+   "story_key": "multi-node-llm-serving-layouts",
+   "title": "Large models: copy them per node if they fit, and split only if they do not",
+   "slot": "operations",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "AWS tested large models on nodes with eight H200 GPUs. DeepSeek-V3 fits on one node, which gave 98% of the output of the best two-node layout with half the GPUs. Kimi K2 barely fits, so it ran out of cache space; two nodes gave 2.9 times the output with 32 requests at once.",
+   "why_it_matters": "Whether a model fits depends on context length and users, not only on its size. If you must cross nodes, split the layers between nodes and keep each layer inside one node. That gave 1.4 to 1.6 times the output of the other layout.",
+   "scale_note": "Agents send long prompts. With 100,000 tokens, separate nodes for reading and writing kept answers smooth, but total output fell and the first word came later.",
+   "next_step": "Add up weights plus cache for your real context length and peak users. If it fits on one node, run copies. Test with your own longest prompts.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+     "label": "AWS Machine Learning Blog",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-6",
+   "story_key": "cve-remediation-across-stack",
+   "title": "What patching 21 flaws across a Kubernetes fleet looked like",
+   "slot": "operations",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "Fairwinds described 21 security fixes across the clusters it manages; 17 of them reached more than 80% of clusters. One urgent gateway fix went from test to all production in about a day and a half. Another fix touched certificates, node images and add-ons, each with its own release timing.",
+   "why_it_matters": "The slow part is not applying a patch. It is knowing which layers you run and waiting for each supplier. One node image was ready for one kind of node group before another.",
+   "scale_note": "The same work repeats for each cluster. Shared versions and one rollout path matter more than speed on any single cluster.",
+   "next_step": "Measure one number: the hours from a critical fix being published to it running in all production clusters. Then rehearse it with a harmless update.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/",
+     "label": "CNCF Blog",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Security fixes arrive in many layers, and nobody knows how long full rollout takes.",
+    "status": "emerging",
+    "solution": "Keep one component list per cluster and track time to full rollout."
+   }
+  },
+  {
+   "id": "2026-12-27-7",
+   "story_key": "memory-is-not-permission",
+   "title": "Agent memory should inform an action, not authorise it",
+   "slot": "context",
+   "stages": [
+    "design"
+   ],
+   "verdict": "trial",
+   "what_changed": "Researchers show that a poisoned or outdated memory can steer an agent to use values nobody approved, such as a payment account. Summaries make it worse, because they lose where a fact came from. Their check keeps permission apart from memory. Unauthorised calls fell to 0.84% on average, and 95.6% of normal tasks still worked.",
+   "why_it_matters": "A note that says \"the user approved this\" is only text. If your agent treats it as approval, anyone who can write to its memory can grant themselves rights.",
+   "scale_note": "Long-lived memory grows and gets summarised again and again, so the origin of each fact fades with time.",
+   "next_step": "List the tool inputs that matter, such as payee, recipient and role. Accept them only from the current user or a signed record, never from memory alone.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.40629",
+     "label": "arXiv 2612.40629",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Agents act on remembered approvals that nobody can verify.",
+    "status": "emerging",
+    "solution": "Store approvals as signed records outside memory, and check them before the call."
+   }
+  },
+  {
+   "id": "2026-12-27-8",
+   "story_key": "agent-handoff-meaning-shift",
+   "title": "When agents hand over work, some facts change meaning",
+   "slot": "agents",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "A study of 360 tasks found that 16.8% of single handoffs changed how firm a claim was. A requirement became a suggestion, or an open question became a conclusion. Even when all the facts could still be found, agents reversed 32.7% of the decisions they made with the full record.",
+   "why_it_matters": "Every multi-agent system and every context summary is a handoff. The next agent treats the summary as fact, because the original record is gone.",
+   "scale_note": "Each step in a chain adds another chance to drift. Structured notes helped agents respect limits, but sometimes made them too cautious.",
+   "next_step": "Pass requirements and open questions as separate fields, copied word for word. Give the next agent a link to the full record for important decisions.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.40097",
+     "label": "arXiv 2612.40097",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Summaries between agents quietly turn guesses into facts.",
+    "status": "emerging",
+    "solution": "Label each claim as required, decided or open, and keep the original within reach."
+   }
+  },
+  {
+   "id": "2026-12-27-9",
+   "story_key": "context-beats-prompt-craft",
+   "title": "About 95 words of real context beat clever prompting",
+   "slot": "context",
+   "stages": [
+    "requirements",
+    "design"
+   ],
+   "verdict": "adopt",
+   "what_changed": "An experiment with three frontier models and 20 business decisions compared prompt tricks with plain facts. Adding about 95 words about the situation raised quality by 0.77 on a five point scale. Asking for step by step reasoning added 0.44. Telling the model to play a role added nothing on average.",
+   "why_it_matters": "Teams spend time on wording when the model lacks facts. For an architect, the better investment is getting the right details to the model: limits, history and what matters most.",
+   "scale_note": "This suggests building context once, as a service that many prompts can use. The study used models from April 2026 and scored the decision process, not real results.",
+   "next_step": "Take one prompt that performs poorly. Remove the role text, add five facts about the situation, and compare the answers before you change the model.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.36623",
+     "label": "arXiv 2612.36623",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-10",
+   "story_key": "kubernetes-1-38-seccomp-from-registry",
+   "title": "Kubernetes 1.38 can ship a sandbox profile next to the container image",
+   "slot": "cloud",
+   "stages": [
+    "deployment",
+    "design"
+   ],
+   "verdict": "assess",
+   "what_changed": "A seccomp profile limits which system calls a container can make. In 1.38, a pod can pull its profile from a registry, fixed to an exact version. It can only make the node's rules stricter, never looser. The feature is alpha and off by default. CRI-O supports it; containerd support is in progress.",
+   "why_it_matters": "Custom profiles are a real defence for agent code, but few teams use them because each file had to be copied to every node. Now the profile can be signed and released with the app.",
+   "scale_note": "One profile can cover thousands of sandboxes with no node changes. If the profile cannot be pulled, the pod does not start, so your registry must be reliable.",
+   "next_step": "Record which system calls one agent sandbox really uses. Build a strict profile from that now, and test this delivery method when your runtime supports it.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/",
+     "label": "Kubernetes Blog",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-11",
+   "story_key": "openeverest-v2-provider-design",
+   "title": "OpenEverest: share the building blocks, not every setting",
+   "slot": "architecture",
+   "stages": [
+    "design"
+   ],
+   "verdict": "assess",
+   "what_changed": "OpenEverest, a CNCF project for running databases on Kubernetes, explained why it changed its design. Version 1 put all databases behind one shared definition. Each new feature then meant changing the core, and an upgrade for one database could restart another. Version 2 moves each database into its own provider with its own releases.",
+   "why_it_matters": "AI gateways and agent platforms make the same mistake: one common interface for every model or tool. It suits the simple cases, then blocks the features that made you choose that model.",
+   "scale_note": "Separate providers let many teams add support without touching the core. The project lists 16 providers now, against three databases before.",
+   "next_step": "Look at your own platform's shared interface. If it has sections for only one vendor, move those into a plugin that is released on its own.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/",
+     "label": "CNCF Blog",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-12",
+   "story_key": "bodhan-indic-speech-documents",
+   "title": "Bodhan AI offers small open models for Indian speech and documents",
+   "slot": "models",
+   "stages": [
+    "languages",
+    "design"
+   ],
+   "verdict": "trial",
+   "what_changed": "Bodhan AI released these in September and updated them this week. Its 1.2B speech model covers 25 languages and mixed speech such as Hinglish. Bodhan reports 8.7% word errors, against 10.7% for Sarvam's Saaras V3 and 21.1% for Gemini 3 Pro. A second model reads printed pages in 23 languages.",
+   "why_it_matters": "Voice and scanned forms are how many people in India will reach an AI product. Models this small can run on your own servers, so recordings and documents need not leave. Bodhan ran the tests itself.",
+   "scale_note": "Small models keep the cost per call low at high volume. Handwriting covers fewer languages, and Bodhan says its quality is still in progress.",
+   "next_step": "Accept the licence and read its terms first. Then test 100 real calls from your users, with noise and mixed languages, against your current service.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://huggingface.co/bodhan-ai/indic-transcribe-core",
+     "label": "Bodhan speech model card",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://huggingface.co/bodhan-ai/indic-ocr",
+     "label": "Bodhan document model card",
+     "opened_via": "script"
+    }
+   ]
+  }
+ ],
+ "followups": [],
+ "status": "complete",
+ "dropped": 0,
+ "generated_at": "2026-12-26T23:35:08+00:00",
+ "sources_total": 57,
+ "failures": []
+}
