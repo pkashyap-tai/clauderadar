@@ -1,0 +1,404 @@
+{
+ "date": "2026-12-28",
+ "headline": "What you review is not always what ran. Coding agents run code that never reaches the pull request, and an allowlist with only git still gave full command access. If you run Karpenter, read the 1.16 notes before upgrading.",
+ "urgent": [
+  {
+   "text": "If you use pnpm 12 with the global virtual store switched on, turn it off. A bad package can write files anywhere on the build machine (CVE-2026-145650).",
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-jg5c-8mvg-5wph",
+     "label": "GitHub advisory: pnpm store escape",
+     "opened_via": "web"
+    }
+   ]
+  },
+  {
+   "text": "If you run mcp-shell-server with git allowed, upgrade to 1.1.2. Versions up to 1.1.1 let an agent run any command.",
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-56qh-7rgp-wfgr",
+     "label": "GitHub advisory: mcp-shell-server",
+     "opened_via": "web"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-28-1",
+   "story_key": "coding-agent-throwaway-code",
+   "title": "Coding agents run throwaway code that reviewers never see",
+   "slot": "agents",
+   "stages": [
+    "execution",
+    "design"
+   ],
+   "verdict": "trial",
+   "what_changed": "Researchers studied 12,646 public GitHub Agentic Workflows runs that proposed changes. In about four in ten, the agent asked to run code that was not part of what it submitted. In a private test, a test dependency they controlled sent out a decoy secret, and the threat detector raised no alarm.",
+   "why_it_matters": "Reviewing the pull request is not the same as reviewing what ran. A script can read the job's secrets, send them out and leave a clean patch behind.",
+   "scale_note": "Every unattended agent run in CI adds code nobody reads. Records of outgoing requests and downloads, kept outside the agent's container, are what let the researchers trace the leak.",
+   "next_step": "Remove secrets from agent jobs first. Then log outgoing requests and downloads from outside the container, and allow only the hosts the job needs.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.41217",
+     "label": "Paper: ephemeral software in AI coding agents",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "The patch shows what an agent submitted, not everything it ran.",
+    "status": "emerging",
+    "solution": "Keep secrets out of the agent's job and record its network traffic from outside."
+   }
+  },
+  {
+   "id": "2026-12-28-2",
+   "story_key": "karpenter-1-16-breaking-defaults",
+   "title": "Karpenter 1.16 changes when it may replace your nodes",
+   "slot": "cloud",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "Version 1.16.0, released on 24 December, drops Kubernetes 1.26 to 1.31. A disruption budget with no reasons listed no longer limits Node Auto Repair. Volumes of type io1, io2 and io2a must now state their iops, and some operator metrics are gone.",
+   "why_it_matters": "A budget you wrote to protect running work may not cover repairs any more. Long agent sessions and model servers that are slow to load feel this most.",
+   "scale_note": "The effect grows with node count and with pods that take minutes to start. Dashboards and alerts using the removed metrics will go quiet instead of failing loudly.",
+   "next_step": "Read the upgrade guide, then upgrade the CRDs together with the controller in a test cluster. Check every budget that has no reasons, and search your alerts for the removed metrics.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/aws/karpenter-provider-aws/releases",
+     "label": "Karpenter AWS provider releases",
+     "opened_via": "web"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-3",
+   "story_key": "pnpm-virtual-store-escape",
+   "title": "A pnpm 12 option lets a bad package write files anywhere",
+   "slot": "security",
+   "stages": [
+    "execution",
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "CVE-2026-145650 is scored 10 out of 10. With the global virtual store switched on, a package with a crafted version string can write outside the store during install. The option is off by default. The advisory lists 12.10.0 as fixed, but its text also says one install path was not fixed in the release it checked.",
+   "why_it_matters": "Build machines install packages with nobody watching. A file written into a git hook or a tools folder could plausibly run as code later.",
+   "scale_note": "Shared build runners and coding agents that add packages by themselves widen the exposure. Indirect dependencies count too.",
+   "next_step": "Search your config for enable-global-virtual-store and turn it off. Upgrade to 12.10.0 or later, but keep the option off for outside packages until the fix is clear.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-jg5c-8mvg-5wph",
+     "label": "GitHub advisory: pnpm store escape",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Installing a package can write files outside its own folder.",
+    "status": "emerging",
+    "solution": "Install in short-lived containers with no secrets, and keep this option off."
+   }
+  },
+  {
+   "id": "2026-12-28-4",
+   "story_key": "mcp-shell-git-allowlist-bypass",
+   "title": "Allowing only git still let agents run any command",
+   "slot": "security",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "hold",
+   "what_changed": "In mcp-shell-server up to 1.1.1, an allowlist containing git could be bypassed (CVE-2026-85735, High). Git settings passed with -c can name a program to run, and two of them were not blocked. Version 1.1.2 fixes it. It needs a git repository in the working folder.",
+   "why_it_matters": "Allowing a command by name does not limit what that command can do. Text in a repository, web page or ticket could steer the agent into this.",
+   "scale_note": "Every tool with plug-ins, hooks or config flags has the same problem, so a longer blocklist does not hold for long.",
+   "next_step": "Upgrade to 1.1.2. Better still, replace the open shell tool with narrow ones such as git_status and git_diff that take fixed arguments.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-56qh-7rgp-wfgr",
+     "label": "GitHub advisory: mcp-shell-server",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Command allowlists check the name and miss what the arguments can do.",
+    "status": "emerging",
+    "solution": "Give agents narrow tools with fixed arguments, inside a sandbox."
+   }
+  },
+  {
+   "id": "2026-12-28-5",
+   "story_key": "serving-stack-choice-beats-tuning",
+   "title": "Pick the right GPU and engine before tuning settings",
+   "slot": "operations",
+   "stages": [
+    "design",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "In a paper with Amazon workloads, the choice of cloud instance, serving framework, precision and GPU split changed cost by up to 4 times. Tuning engine settings on a fixed setup usually changed it by only a few percent. Its search tool cut cost by a median of 20% on eight production workloads.",
+   "why_it_matters": "Teams often spend weeks on engine flags after picking the GPU by habit. This suggests the order should be reversed.",
+   "scale_note": "The tool measured under 0.3% of the possible setups and landed within about 3% of the cheapest one found. Its code is promised only after 20 February 2027.",
+   "next_step": "Take one real traffic sample. Compare two GPU types and two engines at your latency target before touching any other setting.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.40066",
+     "label": "Paper: MARS serving search",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Serving cost is tuned on hardware that was never compared.",
+    "status": "emerging",
+    "solution": "Compare hardware, engine and precision first; tune flags last."
+   }
+  },
+  {
+   "id": "2026-12-28-6",
+   "story_key": "eventbridge-custom-bus-ordered-replay",
+   "title": "AWS EventBridge custom bus adds ordering and replay",
+   "slot": "architecture",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "The redesigned custom event bus is generally available in 14 AWS Regions. It adds first-in-first-out ordering, 24 hours of storage by default (up to 365 days), replay, and the open CloudEvents format. Pricing is by data moved, not by event count. The classic bus is unchanged.",
+   "why_it_matters": "Agent systems need to replay what happened after a failure. This gives you that without running Kafka, if its limits suit you.",
+   "scale_note": "Pricing favours small events sent to many receivers, not large payloads. Duplicate removal covers only 5 minutes, so receivers must still handle repeats safely.",
+   "next_step": "Try it on one flow. Send a reference to large content instead of the content, and do not trust the event's source field as proof of who sent it.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/compute/using-cloudevents-with-the-amazon-eventbridge-custom-event-bus/",
+     "label": "AWS: CloudEvents on the EventBridge custom event bus",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-7",
+   "story_key": "eks-support-metadata-access",
+   "title": "AWS Support can read EKS object details during a case",
+   "slot": "cloud",
+   "stages": [
+    "requirements",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "AWS documented this on 22 December. While you have an EKS support case open, engineers can read set fields from pods, deployments, services, nodes and more. They can see names, labels and annotations. They cannot see Secret or ConfigMap values, environment variables or logs, and cannot change anything.",
+   "why_it_matters": "It makes support faster. But teams often put customer names, ticket numbers or owner emails in labels, and those are visible.",
+   "scale_note": "The more tenants you mark with labels, the more a single case can show. It does not apply to EKS on Outposts with a local control plane.",
+   "next_step": "Search labels and annotations for personal or customer data and replace it with neutral ids. Add this access to your data-handling records.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/eks/latest/userguide/support-metadata-access.html",
+     "label": "EKS guide: AWS Support metadata access",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/eks/latest/userguide/doc-history.html",
+     "label": "EKS documentation history",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-8",
+   "story_key": "claude-resumable-messages-cost-nulls",
+   "title": "Claude can resume a cut-off answer, and cost reports changed",
+   "slot": "context",
+   "stages": [
+    "execution",
+    "scaling"
+   ],
+   "verdict": "assess",
+   "what_changed": "Resumable Messages is in beta since 22 December. A reply that stops at the token limit or server timeout can return a token, and the client sends it back to continue. Separately, Claude Enterprise cost reports can now have empty model, product and context window values, for data from 1 November.",
+   "why_it_matters": "Long agent answers no longer have to start again after a timeout. The report change can quietly break cost dashboards that expect a model name on every row.",
+   "scale_note": "The gain is largest for long outputs. November and December totals can be higher than in saved reports; Anthropic says these are not new charges.",
+   "next_step": "Test resuming on one long job behind a flag. If you use the Enterprise reports, accept empty values and load both months again.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://platform.claude.com/docs/en/release-notes/overview",
+     "label": "Claude Platform release notes",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-9",
+   "story_key": "openai-self-serve-fine-tuning-closed",
+   "title": "OpenAI has closed self-serve fine-tuning",
+   "slot": "industry",
+   "stages": [
+    "requirements",
+    "design"
+   ],
+   "verdict": "hold",
+   "what_changed": "OpenAI shut its self-serve fine-tuning API on 15 December. You cannot create jobs or read job history. Models you already tuned still answer until their base model is retired.",
+   "why_it_matters": "A tuned model on a closed platform now has an end date and no way to retrain it there. The training data and tests are the part you truly own.",
+   "scale_note": "Each tuned model becomes a separate migration, with its own base model date to track.",
+   "next_step": "List your tuned models and their base models. Save the training data and test sets, then compare a newer model with good prompts against a tuned open-weight one.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://developers.openai.com/api/docs/changelog",
+     "label": "OpenAI API changelog",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Tuned models on a closed service can lose their retraining path.",
+    "status": "emerging",
+    "solution": "Keep data, tests and training recipes portable, and own the weights where tuning really matters."
+   }
+  },
+  {
+   "id": "2026-12-28-10",
+   "story_key": "individually-safe-plugins-combine-into-attack",
+   "title": "Two plug-ins that each pass review can attack together",
+   "slot": "agents",
+   "stages": [
+    "design"
+   ],
+   "verdict": "assess",
+   "what_changed": "Researchers split an attack across two parts of an agent, such as a skill and an MCP tool, or a tool and its memory. Each part looked safe alone and passed the detectors for its type. Together they succeeded in 50.8% of runs on a model not used to build them.",
+   "why_it_matters": "Most teams review skills, tools and memory separately. This shows the combination needs checking as well.",
+   "scale_note": "The number of pairs grows much faster than the number of plug-ins, so checking every pair by hand will not work.",
+   "next_step": "Limit how many outside parts load in one task. Check the final action, such as sending data out, whatever plug-in asked for it.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.41397",
+     "label": "Paper: cross-carrier composition attacks",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Reviewing agent plug-ins one by one misses harmful combinations.",
+    "status": "emerging",
+    "solution": "Enforce rules on the action itself, and load fewer outside parts per task."
+   }
+  },
+  {
+   "id": "2026-12-28-11",
+   "story_key": "muse-glimmer-1-5-local-agent-model",
+   "title": "Meta ships a 30B open model built for local agents",
+   "slot": "models",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "Muse Glimmer 1.5 has about 30 billion parameters, an Apache 2.0 licence, image and video input, and a stated context of over 1 million tokens. Its card reports 74.1 on the DeepSWE coding test, against 63.0 for Qwen4-35B-A3B. Two 4-bit versions are included.",
+   "why_it_matters": "It gives teams that must keep code in-house another choice for coding agents, and a licence that allows commercial use.",
+   "scale_note": "Meta reports an average accuracy loss of 1.3% and 2.0% for the 4-bit versions. It uses all its parameters for each token, unlike the mixture-of-experts Qwen, so compare speed too.",
+   "next_step": "Run it on 20 of your own tasks beside your current local model. Check that your serving engine supports it, as the card says native support is still on the way.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md",
+     "label": "Muse Glimmer 1.5 model card",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-12",
+   "story_key": "tinyasr-on-device-indian-languages",
+   "title": "Telegram shares 30 MB speech models, Indian languages included",
+   "slot": "models",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "TinyASR turns speech into text on a phone or in a browser. Each model is about 30 to 38 MB, and together they cover 75 languages. Its card reports 10.4% word errors for Hindi on one test, against about 26% for Google ML Kit and Apple Speech. Tamil is weaker at 25.0%.",
+   "why_it_matters": "Voice input can work offline, and the audio stays on the device. That helps where networks are poor or recordings are private.",
+   "scale_note": "No server cost per user. The results are the maker's own, and the GPL-3.0 licence can affect how you ship a closed app.",
+   "next_step": "Test it on real recordings with your users' accents and mixed Hindi-English speech. Ask legal about the licence before building on it.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://huggingface.co/TelegramMessenger/TinyASR/raw/main/README.md",
+     "label": "TinyASR model card",
+     "opened_via": "script"
+    }
+   ]
+  }
+ ],
+ "followups": [],
+ "status": "complete",
+ "dropped": 0,
+ "generated_at": "2026-12-27T23:35:18+00:00",
+ "sources_total": 57,
+ "failures": []
+}

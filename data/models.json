@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "note": "A starting shortlist, not a benchmark of our own. Several scores come from a vendor comparing itself with rivals, so test on your own work.",
  "groups": [
   {
@@ -149,6 +149,14 @@
      "evidence_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/main/README.md",
      "open_weights": true,
      "changed": "2026-12-27"
+    },
+    {
+     "model": "Muse Glimmer 1.5 30B",
+     "maker": "Meta",
+     "why": "About 30B parameters under Apache 2.0, with 4-bit versions for local coding agents. Scores are from its own card.",
+     "evidence_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md",
+     "open_weights": true,
+     "changed": "2026-12-28"
     }
    ]
   },
@@ -203,6 +211,14 @@
      "evidence_url": "https://huggingface.co/FermionResearch/Neutrino-2",
      "open_weights": true,
      "changed": "2026-12-26"
+    },
+    {
+     "model": "TinyASR",
+     "maker": "Telegram",
+     "why": "Speech to text on a phone or in a browser, about 30 to 38 MB per model, covering 75 languages including Hindi and Tamil. GPL-3.0 licence.",
+     "evidence_url": "https://huggingface.co/TelegramMessenger/TinyASR/raw/main/README.md",
+     "open_weights": true,
+     "changed": "2026-12-28"
     }
    ]
   },

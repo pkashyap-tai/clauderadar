@@ -1,0 +1,489 @@
+{
+ "https://huggingface.co/api/daily_papers?limit=40": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "92ed37f4e0f1d056"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.MA": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a161caed902658fd"
+ },
+ "https://pypi.org/rss/project/vllm/releases.xml": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a16aaa28321c4de3"
+ },
+ "https://hacker-news.firebaseio.com/v0/beststories.json": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "2cc14c9b91ce5712"
+ },
+ "https://openai.com/news/rss.xml": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "29da6887291d1ff4"
+ },
+ "https://blog.github.com/feed/": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7c29fe0b628c1482"
+ },
+ "https://aws.amazon.com/security/security-bulletins/rss/feed/": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a025b19a6fce128d"
+ },
+ "https://www.microsoft.com/releasecommunications/api/v2/azure/rss": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a91355350c102459"
+ },
+ "https://kubernetes.io/feed.xml": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "b5da68ac708f1ac7"
+ },
+ "https://www.cncf.io/feed/": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "cf997e2dd4c2d395"
+ },
+ "https://docs.cloud.google.com/feeds/kubernetes-engine-release-notes.xml": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "d5a05901d4522751"
+ },
+ "https://cloudblog.withgoogle.com/rss/": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "1e45c8a0a1eaf722"
+ },
+ "https://azure.microsoft.com/en-us/blog/feed/": {
+  "at": "2026-12-27T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "31a7e583260baf77"
+ },
+ "https://pypi.org/rss/project/langgraph/releases.xml": {
+  "at": "2026-12-27T23:30:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "d141a9a2d5b8ac2e"
+ },
+ "https://huggingface.co/api/models?sort=trendingScore&limit=20": {
+  "at": "2026-12-27T23:30:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c65871a3367992e2"
+ },
+ "https://aws.amazon.com/blogs/architecture/feed/": {
+  "at": "2026-12-27T23:30:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "23396838d8dcdb73"
+ },
+ "https://devblogs.microsoft.com/foundry/feed/": {
+  "at": "2026-12-27T23:30:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7ab5727a6b742590"
+ },
+ "https://docs.aws.amazon.com/eks/latest/userguide/doc-history.rss": {
+  "at": "2026-12-27T23:30:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "03a38a2ffa02a70d"
+ },
+ "https://pypi.org/rss/project/mcp/releases.xml": {
+  "at": "2026-12-27T23:30:52+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "e3e126486a7d787d"
+ },
+ "https://docs.cloud.google.com/feeds/gcp-release-notes.xml": {
+  "at": "2026-12-27T23:30:52+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "101c10fe36e8163b"
+ },
+ "https://huggingface.co/blog/feed.xml": {
+  "at": "2026-12-27T23:30:52+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "709423aabb8182fe"
+ },
+ "https://aws.amazon.com/blogs/machine-learning/feed/": {
+  "at": "2026-12-27T23:30:52+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7329dccd510581b0"
+ },
+ "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug.rss": {
+  "at": "2026-12-27T23:30:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "4051aba9057e3ea9"
+ },
+ "https://pypi.org/rss/project/a2a-sdk/releases.xml": {
+  "at": "2026-12-27T23:30:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "ed13bfcc764b8619"
+ },
+ "https://huggingface.co/api/models?pipeline_tag=text-generation&num_parameters=min:0,max:9B&sort=trendingScore&limit=40": {
+  "at": "2026-12-27T23:30:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "8dea5cd8328a5e53"
+ },
+ "https://aws.amazon.com/about-aws/whats-new/recent/feed/": {
+  "at": "2026-12-27T23:30:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "3aaf69000a5f9a58"
+ },
+ "https://pypi.org/rss/project/anthropic/releases.xml": {
+  "at": "2026-12-27T23:30:54+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "771b7b85456f80aa"
+ },
+ "https://huggingface.co/api/models?pipeline_tag=image-text-to-text&num_parameters=min:0,max:9B&sort=trendingScore&limit=40": {
+  "at": "2026-12-27T23:30:56+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "136cebb2584288b8"
+ },
+ "https://aws.amazon.com/blogs/containers/feed/": {
+  "at": "2026-12-27T23:30:55+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c2433f03e51fec6c"
+ },
+ "https://pypi.org/rss/project/openai/releases.xml": {
+  "at": "2026-12-27T23:30:55+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "2a7f5f6214c88821"
+ },
+ "https://aws.amazon.com/blogs/compute/feed/": {
+  "at": "2026-12-27T23:30:56+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "de4998efe2bc2391"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.SE": {
+  "at": "2026-12-27T23:30:56+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a55aa046602d70ae"
+ },
+ "https://pypi.org/rss/project/openai-agents/releases.xml": {
+  "at": "2026-12-27T23:30:56+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "efd372c28df463d7"
+ },
+ "https://aws.amazon.com/blogs/database/feed/": {
+  "at": "2026-12-27T23:30:57+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7c2d723db01286a7"
+ },
+ "https://pypi.org/rss/project/pydantic-ai/releases.xml": {
+  "at": "2026-12-27T23:30:57+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "d5957216afc4ccd4"
+ },
+ "https://huggingface.co/api/models?author=sarvamai&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-27T23:30:58+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "5e1f722ff380aba4"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.CR+AND+all:LLM": {
+  "at": "2026-12-27T23:30:58+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c93d222f64f617ff"
+ },
+ "https://pypi.org/rss/project/transformers/releases.xml": {
+  "at": "2026-12-27T23:30:58+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a13af5cbbba29d5b"
+ },
+ "https://aws.amazon.com/blogs/security/feed/": {
+  "at": "2026-12-27T23:30:58+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "ab067e2ebd55caf8"
+ },
+ "https://huggingface.co/api/models?author=bharatgenai&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-27T23:30:59+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7bd7025c0711c25f"
+ },
+ "https://pypi.org/rss/project/ray/releases.xml": {
+  "at": "2026-12-27T23:30:59+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "2bdd8fb0fa669732"
+ },
+ "https://huggingface.co/api/models?author=soketlabs&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-27T23:31:00+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "119dc31e9f146b67"
+ },
+ "https://pypi.org/rss/project/fastapi/releases.xml": {
+  "at": "2026-12-27T23:31:00+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "eeda1660120f33d7"
+ },
+ "https://huggingface.co/api/models?author=ai4bharat&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-27T23:31:01+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "06fd57a42d5f7dd2"
+ },
+ "https://pypi.org/rss/project/opentelemetry-sdk/releases.xml": {
+  "at": "2026-12-27T23:31:01+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a8c2f48c9a8f9791"
+ },
+ "https://huggingface.co/api/models?author=krutrim-ai-labs&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-27T23:31:02+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c2ffb1b6b81dc11a"
+ },
+ "https://pypi.org/rss/project/kserve/releases.xml": {
+  "at": "2026-12-27T23:31:03+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "4df4c64cd56f5a5c"
+ },
+ "https://huggingface.co/api/models?author=CoRover&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-27T23:31:03+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "1da62ec315504e5c"
+ },
+ "https://pypi.org/rss/project/sglang/releases.xml": {
+  "at": "2026-12-27T23:31:04+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "bbba6b97c6405c85"
+ },
+ "https://huggingface.co/api/models?author=gnani-ai&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-27T23:31:04+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "bfd28a8ddfc25cb2"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.DC+AND+all:LLM": {
+  "at": "2026-12-27T23:31:04+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "86b2e2516414d835"
+ },
+ "https://pypi.org/rss/project/lmcache/releases.xml": {
+  "at": "2026-12-27T23:31:05+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "17c054b2145fa5b2"
+ },
+ "https://huggingface.co/api/models?author=FractalAIResearch&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-27T23:31:05+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "9c06860731acaa5b"
+ },
+ "https://pypi.org/rss/project/google-adk/releases.xml": {
+  "at": "2026-12-27T23:31:06+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f781a2e9acbaec85"
+ },
+ "https://pypi.org/rss/project/agent-framework/releases.xml": {
+  "at": "2026-12-27T23:31:07+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "67a4b812ab256804"
+ },
+ "https://pypi.org/rss/project/strands-agents/releases.xml": {
+  "at": "2026-12-27T23:31:08+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "1abf4d2f3f681c3b"
+ },
+ "https://pypi.org/rss/project/bedrock-agentcore/releases.xml": {
+  "at": "2026-12-27T23:31:09+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "11c8007cc4c44df8"
+ },
+ "https://docs.cloud.google.com/release-notes#December_26_2026": {
+  "at": "2026-12-27T23:31:31+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7d3ea1d104f613e9"
+ },
+ "https://docs.aws.amazon.com/eks/latest/userguide/support-metadata-access.html": {
+  "at": "2026-12-27T23:31:34+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "b5e8a060fa64dae0"
+ },
+ "https://aws.amazon.com/blogs/compute/using-cloudevents-with-the-amazon-eventbridge-custom-event-bus/": {
+  "at": "2026-12-27T23:31:34+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "83cb8728ddc001bf"
+ },
+ "https://platform.claude.com/docs/en/release-notes/overview": {
+  "at": "2026-12-27T23:31:35+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "03f1453605f5b163"
+ },
+ "https://developers.openai.com/api/docs/changelog": {
+  "at": "2026-12-27T23:31:35+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "8f4e9b6009c79f2c"
+ },
+ "https://huggingface.co/TelegramMessenger/TinyASR/raw/main/README.md": {
+  "at": "2026-12-27T23:31:35+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "fa7c1ded63cafef4"
+ },
+ "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md": {
+  "at": "2026-12-27T23:31:36+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "3b95f2f4f54dddb7"
+ },
+ "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md": {
+  "at": "2026-12-27T23:31:36+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7bbd2351cfab0b65"
+ },
+ "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/": {
+  "at": "2026-12-27T23:31:36+00:00",
+  "ok": false,
+  "error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ },
+ "https://arxiv.org/abs/2612.41217": {
+  "at": "2026-12-27T23:31:36+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "cbcb20548ede39de"
+ },
+ "https://arxiv.org/abs/2612.40066": {
+  "at": "2026-12-27T23:31:36+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "1906326d0da63e90"
+ },
+ "https://arxiv.org/abs/2612.41397": {
+  "at": "2026-12-27T23:31:36+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7bdddc65b195c0e0"
+ },
+ "https://arxiv.org/abs/2612.40708": {
+  "at": "2026-12-27T23:31:36+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a2cbf10f748a8cf4"
+ },
+ "https://arxiv.org/abs/2612.40575": {
+  "at": "2026-12-27T23:31:36+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c198aaede5815477"
+ },
+ "https://developers.openai.com/api/docs/deprecations": {
+  "at": "2026-12-27T23:33:46+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "3e5d4919f7b08d1b"
+ },
+ "https://platform.claude.com/docs/en/build-with-claude/resumable-messages": {
+  "at": "2026-12-27T23:33:46+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c21ced42b3b857ff"
+ },
+ "https://tech.hub.ms/ai/roundups/weekly-ai-roundup-2026-12-21": {
+  "at": "2026-12-27T23:33:46+00:00",
+  "ok": false,
+  "error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ },
+ "https://azure.microsoft.com/en-us/updates": {
+  "at": "2026-12-27T23:33:46+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "8e48f21771837c30"
+ },
+ "https://raw.githubusercontent.com/Azure/AKS/master/CHANGELOG.md": {
+  "at": "2026-12-27T23:33:57+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "815553d288bb6fc2"
+ },
+ "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-service-account-permission-check": {
+  "at": "2026-12-27T23:33:57+00:00",
+  "ok": false,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html": {
+  "at": "2026-12-27T23:33:57+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "bbdde88373b7010f"
+ },
+ "https://docs.aws.amazon.com/eks/latest/userguide/doc-history.html": {
+  "at": "2026-12-27T23:33:58+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f8a6e08d0178ea87"
+ },
+ "https://platform.claude.com/docs/en/build-with-claude/resumable-messages.md": {
+  "at": "2026-12-27T23:34:09+00:00",
+  "ok": false,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "https://huggingface.co/TelegramMessenger/TinyASR": {
+  "at": "2026-12-27T23:34:10+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "64ac4ab544633f68"
+ },
+ "https://api.github.com/repos/dkaraush/tinyasr": {
+  "at": "2026-12-27T23:34:10+00:00",
+  "ok": false,
+  "error": "HTTP Error 403: Forbidden"
+ }
+}
