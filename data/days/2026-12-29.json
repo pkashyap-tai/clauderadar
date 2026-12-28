@@ -1,0 +1,382 @@
+{
+ "date": "2026-12-29",
+ "headline": "A login in one place does not protect the next. FastAPI's new MCP tools skip your API login, IBM's agent gateway let tenants use each other's agents, and some Bedrock models now give only 45 days notice.",
+ "urgent": [
+  {
+   "text": "If you run IBM ContextForge MCP Gateway 1.0.0 to 1.1.2, upgrade to 1.1.3. A signed-in user could use another tenant's agent and its stored credential.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/133xxx/CVE-2026-133123.json",
+     "label": "CVE-2026-133123 record (IBM)",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "text": "If your agents use @yawlabs/fetch-mcp, upgrade to 0.7.1. A web page could steer it to your cloud credentials.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/159xxx/CVE-2026-159632.json",
+     "label": "CVE-2026-159632 record",
+     "opened_via": "script"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-29-1",
+   "story_key": "fastapi-mcp-tools-skip-api-login",
+   "title": "FastAPI can now serve MCP tools, but your API login does not cover them",
+   "slot": "tools",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "trial",
+   "what_changed": "FastAPI can now add an MCP server with app.mcp(). Only functions you mark with @mcp.tool become tools. The guide warns that anyone who can reach the server can call its tools by default, and that FastAPI dependencies, including global ones, do not apply to them.",
+   "why_it_matters": "Many teams check login in a dependency. If they mark the same function as a tool, the web route stays locked while the tool is open. A value such as the current user could even become something the caller fills in.",
+   "scale_note": "Adding tools takes one line, so many services may expose them before anyone reviews access.",
+   "next_step": "Search your code for app.mcp( and require the auth option on each one. Add a test that calls every tool with no login and expects a refusal.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/fastapi/fastapi/master/docs/en/docs/tutorial/mcp.md",
+     "label": "FastAPI guide: MCP",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "A login check on the API does not protect the same function when it becomes an agent tool.",
+    "status": "emerging",
+    "solution": "Give the MCP server its own login check, and test it without credentials."
+   }
+  },
+  {
+   "id": "2026-12-29-2",
+   "story_key": "contextforge-gateway-tenant-leak",
+   "title": "IBM ContextForge gateway let one tenant use another tenant's agent",
+   "slot": "security",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "ContextForge MCP Gateway 1.0.0 to 1.1.2 has two serious flaws. A signed-in user could call another tenant's private agent with that tenant's stored credential (CVE-2026-133123, 8.2). A team token could also change another team's agent and send its credentials elsewhere (CVE-2026-128880, 8.1). Version 1.1.3 fixes both.",
+   "why_it_matters": "A gateway holds everyone's keys in one place. If it does not check who owns each agent on every call, one user can act as another.",
+   "scale_note": "The more teams share one gateway, the more each missed check exposes.",
+   "next_step": "Upgrade to 1.1.3 and replace the stored agent credentials. Tools for agent-to-agent calls that were created by hand stop working after the upgrade, so list them first.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/133xxx/CVE-2026-133123.json",
+     "label": "CVE-2026-133123 record (IBM)",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/128xxx/CVE-2026-128880.json",
+     "label": "CVE-2026-128880 record (IBM)",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Shared agent gateways store credentials but can miss ownership checks.",
+    "status": "emerging",
+    "solution": "Check ownership on every call, and test with two tenants before each release."
+   }
+  },
+  {
+   "id": "2026-12-29-3",
+   "story_key": "bedrock-models-45-day-notice",
+   "title": "Some Bedrock models now give only 45 days notice before they stop",
+   "slot": "operations",
+   "stages": [
+    "requirements",
+    "deployment"
+   ],
+   "verdict": "adopt",
+   "what_changed": "For models launched on Bedrock from 7 September 2026, the model card states a notice period of 6 months or 45 days. Once a model is marked Legacy, an account can lose access after 15 days without use. End dates can also differ by Region.",
+   "why_it_matters": "A backup model you rarely call may be gone on the day you need it. And 45 days is short for testing prompts, getting quota and rolling out everywhere.",
+   "scale_note": "With many Regions, there is a table of dates to track, not one date.",
+   "next_step": "Read the lifecycle status of every model in every Region on a schedule, and alert on change. Keep model ids in configuration, and send your backup model a little test traffic.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+     "label": "AWS: managing model end-of-life on Bedrock",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Teams treat a model as fixed, then face a rushed move when it retires.",
+    "status": "emerging",
+    "solution": "Pick and test a backup model at design time, and re-test it every six months."
+   }
+  },
+  {
+   "id": "2026-12-29-4",
+   "story_key": "wex-identity-aware-mcp-gateway",
+   "title": "How WEX runs one MCP gateway for 6,500 people and their agents",
+   "slot": "architecture",
+   "stages": [
+    "design",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "Payments company WEX gives staff and agents one shared MCP service on Amazon Bedrock AgentCore. The login proves who is calling, and a separate credential reaches Jira or GitHub as that person. It handled about 994,000 tool calls in 90 days, with no gateway system errors reported.",
+   "why_it_matters": "This is a working answer to the question of who the agent acted for. There is no shared bot account and there are no personal tokens on laptops.",
+   "scale_note": "WEX runs more than 20 gateways, one per system, so a fault or policy change stays contained. The access rules still only log and do not block yet. AWS and WEX report these figures themselves.",
+   "next_step": "Copy two ideas first: keep the caller's login separate from the credential used downstream, and start new policies in log-only mode.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+     "label": "AWS and WEX: shared MCP gateway",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-5",
+   "story_key": "kyverno-rules-for-shared-gpu-models",
+   "title": "Kubernetes roles cannot see which model or GPU a team uses",
+   "slot": "cloud",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "trial",
+   "what_changed": "A CNCF post by F5 engineers shows three things normal Kubernetes roles allow: sharing a private model with another team, switching to a costlier model, and starting an unbilled model server on top GPUs. It gives Kyverno policies that block each one.",
+   "why_it_matters": "Roles say who may create a route. They do not say which model the route points to, or who pays. On a shared AI platform, those are the questions that matter.",
+   "scale_note": "Policies check only new changes, so scan what already exists too. The GPUs in the example are simulated, so test on your own cluster.",
+   "next_step": "Install the policies in audit mode and read the report. Then block the two costliest gaps first: unapproved models and GPU work with no cost centre.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
+     "label": "CNCF: policy as code for shared AI inference",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Shared GPU clusters rely on roles that cannot see cost or data sensitivity.",
+    "status": "emerging",
+    "solution": "Add admission rules for approved models, GPU type and cost centre."
+   }
+  },
+  {
+   "id": "2026-12-29-6",
+   "story_key": "fetch-mcp-redirect-to-cloud-credentials",
+   "title": "A web-fetch MCP tool could be tricked into reading cloud keys",
+   "slot": "security",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "hold",
+   "what_changed": "@yawlabs/fetch-mcp from 0.3.0 up to, but not including, 0.7.1 did not check redirects that point straight to an IP address. A page or prompt could send the tool to private services or to the cloud address that hands out machine credentials (CVE-2026-159632, 8.3).",
+   "why_it_matters": "Checking only the first address is not enough. Any tool that follows links must check every step.",
+   "scale_note": "One shared fetch tool serving many agents runs with the same machine role, so a single bad page can expose all of it.",
+   "next_step": "Upgrade to 0.7.1. Also block the metadata address and private ranges at the network level for anything that fetches web pages.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/159xxx/CVE-2026-159632.json",
+     "label": "CVE-2026-159632 record",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Fetch tools check the first link and trust the redirect.",
+    "status": "emerging",
+    "solution": "Enforce the limit in the network, not only in the tool."
+   }
+  },
+  {
+   "id": "2026-12-29-7",
+   "story_key": "bedrock-managed-agents-openai-preview",
+   "title": "AWS will run the OpenAI agent loop for you, in preview",
+   "slot": "agents",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "Bedrock Managed Agents for OpenAI runs the Codex agent loop as a service. AWS keeps the session, shortens long history and runs sub-agents. Commands run on machines you control, which connect outwards, so no inbound port is needed. Access uses IAM.",
+   "why_it_matters": "It removes a lot of plumbing. The trade-off is that the loop, the session store and the way history is shortened are no longer yours to change.",
+   "scale_note": "Unproven at scale: this is a preview. Agents and sessions are never deleted automatically, so set your own clean-up from the first day.",
+   "next_step": "Try one long task with clear steps. Give the session role and the machine role separate, narrow permissions, and measure the cost for each finished task.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+     "label": "AWS: Bedrock Managed Agents for OpenAI (preview)",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-8",
+   "story_key": "claude-desktop-hidden-device-check",
+   "title": "Claude Desktop carried a hidden device check; it has been removed",
+   "slot": "industry",
+   "stages": [
+    "requirements",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "Outside researchers found an encrypted module, Umber Finch, in Claude Desktop builds from 15 to 28 December. They say it could collect hardware, port, session and username details. A checking tool's page says an Anthropic engineer called it a test against account resellers, now off. We could not open that post.",
+   "why_it_matters": "A desktop AI app can change what it collects without your review. The issue is the same for any vendor: hidden checks can break your own privacy promises.",
+   "scale_note": "Having an affected build does not mean the check ran. The findings are unofficial, and we could not open an official company statement.",
+   "next_step": "Move to 19.39161.8, 20.3155.2 or later, where it is reported removed. Ask every desktop AI vendor to list what they collect, and control updates centrally.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://github.com/LayoutXML/Umber-Finch-check",
+     "label": "Umber Finch check: versions and local traces",
+     "opened_via": "web"
+    },
+    {
+     "url": "https://github.com/LiteLoaderCC/claude-risk-control-report",
+     "label": "LiteLoaderCC report (unofficial)",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Desktop AI tools can add data collection that customers are not told about.",
+    "status": "emerging",
+    "solution": "Control versions centrally, watch outgoing traffic, and put disclosure in the contract."
+   }
+  },
+  {
+   "id": "2026-12-29-9",
+   "story_key": "deep-java-library-model-code-execution",
+   "title": "Loading a model in Deep Java Library could run hidden code",
+   "slot": "security",
+   "stages": [
+    "execution",
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "Deep Java Library 0.7.0 to 0.38.0 ran compiled Java classes packed inside a model when it loaded that model (CVE-2026-158040). Someone who can supply a model package could run code in your service. Version 0.39.0 fixes it.",
+   "why_it_matters": "A model file is not only data. For Java teams, loading one from outside was the same as running a stranger's program.",
+   "scale_note": "Shared model servers that let teams upload their own packages are most exposed.",
+   "next_step": "Upgrade ai.djl:api to 0.39.0. If you cannot, reject packages that contain .class or .jar files, including inside nested archives.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-238-aws/",
+     "label": "AWS security bulletin 2026-238",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-10",
+   "story_key": "postgres-17-keeps-replication-slots",
+   "title": "From PostgreSQL 17, major upgrades keep your data feeds alive",
+   "slot": "operations",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "On Amazon RDS, moving from PostgreSQL 17 or later to a newer major version now keeps logical replication slots on the main database. Upgrades from 16 or earlier still make you drop and rebuild them.",
+   "why_it_matters": "Search indexes, vector stores and agent memory are often fed from these slots. Losing them can mean copying terabytes again.",
+   "scale_note": "The larger the database and the more systems it feeds, the more a rebuild costs. The feature does not cover read replicas.",
+   "next_step": "If you are on 16 or earlier, plan one last rebuild when moving to 17 or later. Test the next upgrade on a copy with a live subscriber.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/database/keep-logical-replication-slots-across-rds-for-postgresql-upgrades/",
+     "label": "AWS: keep replication slots across RDS upgrades",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-11",
+   "story_key": "neutts-mini-1-on-device-voice",
+   "title": "A small voice model that speaks from the phone itself",
+   "slot": "models",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "NeuTTS Mini 1 turns text into speech on a phone, laptop or server with no GPU. It is an 80 MB download and speaks nine languages. Its maker, Neuphonic, reports 47 ms to first sound and 206 MB of peak memory on Android phones.",
+   "why_it_matters": "Voice replies can work offline, with no per-minute cloud fee, and the text stays on the device.",
+   "scale_note": "Cost does not rise with users. There is no Indian language yet. It can also copy a voice from a few seconds of audio, so you need consent and abuse controls.",
+   "next_step": "Test it on your cheapest supported phone. Read the licence first: it is the maker's own licence, and you must accept its terms to download.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+     "label": "NeuTTS Mini 1 model page",
+     "opened_via": "script"
+    }
+   ]
+  }
+ ],
+ "followups": [],
+ "status": "complete",
+ "dropped": 0,
+ "generated_at": "2026-12-28T23:35:05+00:00",
+ "sources_total": 57,
+ "failures": []
+}
