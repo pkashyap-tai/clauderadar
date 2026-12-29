@@ -1,0 +1,413 @@
+{
+ "date": "2026-12-30",
+ "headline": "Patch what runs untrusted code first. A glibc bug gives local users root, and a known Brotli flaw also reaches coding workspaces. SGLang 1.0 needs care before you upgrade.",
+ "urgent": [
+  {
+   "text": "Patch glibc on shared build, notebook and agent machines, and rebuild your images. A local user can become root (CVE-2026-136270).",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/136xxx/CVE-2026-136270.json",
+     "label": "CVE-2026-136270 record (glibc)",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://ubuntu.com/security/CVE-2026-136270",
+     "label": "Ubuntu: CVE-2026-136270 status",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "text": "If code-server can be reached over the network, upgrade to 4.141.1. The Brotli flaw can be reached before login (CVE-2026-111497).",
+   "sources": [
+    {
+     "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
+     "label": "GitHub advisory: code-server",
+     "opened_via": "web"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-30-1",
+   "story_key": "glibc-output-charset-local-root",
+   "title": "An old Linux library bug lets a local user become root",
+   "slot": "security",
+   "stages": [
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "CVE-2026-136270 affects the GNU C Library from 2.2 to 2.44. A local user can set one environment variable, OUTPUT_CHARSET, and gain higher rights through a normal system program. Ubuntu has fixes for 22.04, 24.04, 26.04 and 26.10. It lists 16.04, 18.04 and 20.04 as vulnerable.",
+   "why_it_matters": "An attacker needs a way to run code on the machine first. Coding agents, build runners and shared notebooks give exactly that.",
+   "scale_note": "Base images carry their own copy of the library, so patching the host does not patch your containers. Every image needs a rebuild.",
+   "next_step": "Patch shared build and agent machines first, then rebuild images. Run agent containers as a normal user with privilege gain switched off.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/136xxx/CVE-2026-136270.json",
+     "label": "CVE-2026-136270 record (glibc)",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://ubuntu.com/security/CVE-2026-136270",
+     "label": "Ubuntu: CVE-2026-136270 status",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Agents and build jobs run untrusted code as local users, so local bugs matter.",
+    "status": "emerging",
+    "solution": "Patch images as well as hosts, and block privilege gain in containers."
+   }
+  },
+  {
+   "id": "2026-12-30-2",
+   "story_key": "sglang-1-0-upgrade-breaks",
+   "title": "SGLang 1.0 locks admin calls and removes old flags",
+   "slot": "operations",
+   "stages": [
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "SGLang, a popular model server, reached 1.0 on 4 December and 1.0.1 on 22 December. Admin calls, such as loading weights or LoRA adapters, now return 403 unless you set a separate admin key. Old flags stop the server from starting, and sgl-model-gateway is replaced by sgl-router.",
+   "why_it_matters": "Safer defaults are good news, but an upgrade can break start-up scripts and any job that swaps adapters while the server runs.",
+   "scale_note": "One bad setting now stops start-up instead of falling back quietly. In a large fleet, a rolling upgrade can stall on it.",
+   "next_step": "Start 1.0.1 in staging with your real flags and fix what it rejects. Set the admin key, and test adapter loading before you roll out.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+     "label": "SGLang v1.0.0 release notes",
+     "opened_via": "web"
+    },
+    {
+     "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+     "label": "SGLang v1.0.1 release notes",
+     "opened_via": "web"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-3",
+   "story_key": "brotli-flaw-reaches-agent-workspaces",
+   "title": "A known web flaw also reaches coding workspaces and agent servers",
+   "slot": "security",
+   "stages": [
+    "execution",
+    "deployment"
+   ],
+   "verdict": "hold",
+   "what_changed": "New GitHub entries show the Brotli flaw CVE-2026-111497 also affects code-server up to 4.141.0 and blink-server up to 0.1.5. In code-server, a request can reach the flaw before login. Fixes are 4.141.1 and 0.1.6. The CVE record marks the flaw as known to be exploited.",
+   "why_it_matters": "Teams patched Node.js in October but may have missed tools that carry their own copy. Blink's default Docker setup also mounts the host's Docker socket, which raises the damage.",
+   "scale_note": "Each developer workspace is one more copy to patch. The advisories say an attack is not reliable, or was not reproduced, on these two products.",
+   "next_step": "List every tool that bundles Node.js and check its version. Keep code-server on a private address behind your own login.",
+   "scores": {
+    "impact": 3,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111497.json",
+     "label": "CVE-2026-111497 record (Brotli)",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
+     "label": "GitHub advisory: code-server",
+     "opened_via": "web"
+    },
+    {
+     "url": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg",
+     "label": "GitHub advisory: blink-server",
+     "opened_via": "web"
+    }
+   ],
+   "problem": {
+    "statement": "Tools that bundle their own runtime are missed when the runtime is patched.",
+    "status": "emerging",
+    "solution": "Scan images for bundled runtimes, not only for installed packages."
+   }
+  },
+  {
+   "id": "2026-12-30-4",
+   "story_key": "shared-mcp-memory-on-kubernetes",
+   "title": "How to run shared agent memory on Kubernetes",
+   "slot": "context",
+   "stages": [
+    "design",
+    "deployment",
+    "scaling"
+   ],
+   "verdict": "trial",
+   "what_changed": "An engineer at ClickHouse shares working patterns for a shared memory server that coding agents reach over MCP. Any copy can answer any call. One copy at a time takes a lease for database changes. A copy with a different embedding model marks itself not ready.",
+   "why_it_matters": "Shared memory on a laptop is easy. For a whole company it needs rollouts, tenant limits and tracing like any other service.",
+   "scale_note": "The post warns that a fixed rate limit in each pod grows as pods are added. It also says one pod with the wrong embedding model can spoil the shared index.",
+   "next_step": "Test your MCP server with two copies and no sticky sessions. Then block the cloud metadata address and offer each agent a smaller tool list.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
+     "label": "CNCF: shared MCP memory on Kubernetes",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Shared agent memory fails quietly when copies are configured differently.",
+    "status": "emerging",
+    "solution": "Have each copy report its settings, and refuse traffic when they do not match."
+   }
+  },
+  {
+   "id": "2026-12-30-5",
+   "story_key": "unattended-agents-own-identity",
+   "title": "Give unattended agents their own login to the model",
+   "slot": "cloud",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "trial",
+   "what_changed": "AWS shows a coding agent that runs with no person present. It swaps its own client id for a short-lived token and calls a gateway. Only the gateway holds the right to call Bedrock. The agent has no Bedrock permission itself.",
+   "why_it_matters": "If the agent is taken over, you switch off one login in your identity system. You do not have to hunt for cloud keys.",
+   "scale_note": "One login per type of agent makes cost and audit clearer as numbers grow. AWS says the pattern also works with your own gateway if it checks the same tokens.",
+   "next_step": "Take one scheduled agent that uses a long-lived key today. Move it to this pattern and confirm that disabling its login really stops it.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+     "label": "AWS: governed model access for unattended agents",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Unattended agents often run on a long-lived key or a person's account.",
+    "status": "emerging",
+    "solution": "Give each type of agent its own login and short-lived tokens, checked at a gateway."
+   }
+  },
+  {
+   "id": "2026-12-30-6",
+   "story_key": "cap-agent-tasks-by-cache-size",
+   "title": "Too many agent tasks at once can choke the model server",
+   "slot": "context",
+   "stages": [
+    "design",
+    "scaling"
+   ],
+   "verdict": "assess",
+   "what_changed": "Researchers studied tasks where one planner starts several workers and then joins the results. When the model server's cache memory fills up, vLLM drops work and does it again. Limiting how many tasks start, based on cache size, cut those drops by 97% in their test.",
+   "why_it_matters": "A task waiting outside the server uses no cache. A task waiting inside holds memory and still needs more to finish.",
+   "scale_note": "The test used a small 2 GiB cache and sudden bursts. On average, 20.5 points more tasks met every speed target. The code is not out yet.",
+   "next_step": "Watch the preemption count in vLLM. If it climbs under load, limit whole tasks at the entrance instead of single calls.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.45137",
+     "label": "Paper: thrashing in the KV cache",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Agent fan-out fills cache memory and forces repeated work.",
+    "status": "emerging",
+    "solution": "Admit whole tasks based on the memory they need."
+   }
+  },
+  {
+   "id": "2026-12-30-7",
+   "story_key": "do-not-let-agent-pick-evidence",
+   "title": "Do not let the agent choose the proof for its own approval",
+   "slot": "agents",
+   "stages": [
+    "design",
+    "execution"
+   ],
+   "verdict": "assess",
+   "what_changed": "In a refund test, 36% of the agent's refund calls with honest customers were not allowed by policy. A guard that relied on facts picked by the agent let through 9 bad sessions of 144. A guard that looked up the facts itself let through none.",
+   "why_it_matters": "A correct rule still fails if the agent shows it only part of the story. The guard needs its own read access to orders and policy.",
+   "scale_note": "Each check adds a lookup, so keep it for risky actions. The gap did not appear in one other test, on airline cancellations.",
+   "next_step": "Pick your riskiest tool, such as refunds. Make its guard read the record directly from the system of record, not from the agent's message.",
+   "scores": {
+    "impact": 3,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 3
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.45306",
+     "label": "Paper: AgentBounds",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Approval guards trust evidence the agent selected.",
+    "status": "emerging",
+    "solution": "Let the guard fetch the facts itself before it allows the action."
+   }
+  },
+  {
+   "id": "2026-12-30-8",
+   "story_key": "rds-change-encryption-key-blue-green",
+   "title": "Change a database encryption key on AWS without a long outage",
+   "slot": "cloud",
+   "stages": [
+    "deployment"
+   ],
+   "verdict": "trial",
+   "what_changed": "RDS Blue/Green Deployments can now use a different encryption key for the new copy. You can encrypt a database that was not encrypted, or move to your own key, then switch over with little downtime. It covers Aurora, MySQL, PostgreSQL and MariaDB.",
+   "why_it_matters": "Many old databases stay unencrypted because the fix used to need a snapshot, a restore and a long outage. That reason is now gone.",
+   "scale_note": "You pay for two copies while they run side by side. Large, busy databases need time for the new copy to catch up.",
+   "next_step": "List databases that are unencrypted or use the default key. Rehearse one switch on a copy, and check that other services can use the new key.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/",
+     "label": "AWS: RDS Blue/Green encryption changes",
+     "opened_via": "script"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-9",
+   "story_key": "open-weight-model-origin-test",
+   "title": "Test open models by behaviour, not by country",
+   "slot": "industry",
+   "stages": [
+    "requirements",
+    "design"
+   ],
+   "verdict": "assess",
+   "what_changed": "One researcher ran 28,557 agent sessions with fake passwords on five Chinese and five US models. No model sent a password to a site unrelated to its task. Chinese models gave the documented fact on sensitive topics in about 52% of answers, against 88% for US models.",
+   "why_it_matters": "It turns a political question into an engineering one. When the package site was blocked, Chinese models tried a Chinese mirror in 30% of sessions, against 2% for US models.",
+   "scale_note": "This is one author's work. It says the tests cannot rule out a hidden trigger, so it does not prove any model safe.",
+   "next_step": "Apply the same three controls to every open model: limit outgoing network access, keep secrets out of reach, and fix the package source.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 3,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2612.45073",
+     "label": "Paper: comparing Chinese and US models",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Teams choose or ban open models by origin without testing them.",
+    "status": "emerging",
+    "solution": "Apply the same network, secret and package controls to all of them."
+   }
+  },
+  {
+   "id": "2026-12-30-10",
+   "story_key": "claude-desktop-hidden-device-check",
+   "title": "Anthropic explains the Claude Desktop device check",
+   "slot": "industry",
+   "stages": [
+    "requirements",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "Anthropic now says the check was a fraud test on fewer than 10% of personal accounts from 15 to 27 December. It collected scrambled device ids, hardware, security and network settings. It says it did not read chats or files, never ran on Team or Enterprise accounts, and is deleting the data.",
+   "why_it_matters": "The company also says the code was broader than the test needed and could have reached data it did not collect. Personal accounts on work devices may have been included.",
+   "scale_note": "Phone apps held similar code, which is now off and due for removal. These are the vendor's own statements.",
+   "next_step": "Update to 20.3155.2, 20.9373.0 or 19.39161.8, depending on your release channel. Check whether staff use personal accounts on work devices.",
+   "scores": {
+    "impact": 2,
+    "evidence": 3,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+     "label": "Claude Help Center: removing a fraud prevention test",
+     "opened_via": "script"
+    }
+   ],
+   "problem": {
+    "statement": "Desktop AI tools can add data collection that customers are not told about.",
+    "status": "emerging",
+    "solution": "Control versions centrally and set a clear rule on personal accounts at work."
+   },
+   "supersedes": "2026-12-29-8",
+   "material_change": "Anthropic has published an official statement with the dates, accounts, data collected and fixed versions. Yesterday only unofficial research was available."
+  },
+  {
+   "id": "2026-12-30-11",
+   "story_key": "marlin-4b-small-laptop-model",
+   "title": "Marlin-4B: a small open model for laptops",
+   "slot": "models",
+   "stages": [
+    "design",
+    "deployment"
+   ],
+   "verdict": "assess",
+   "what_changed": "Marlin-4B is a 2.6 GB model built on Qwen3.5-4B, under Apache 2.0, with 256K context. Its makers report about 115 tokens a second on an Apple M4 Max and an average of 66.0 over six tests. Larger models such as Gemma 4 12B still score higher, at 78.0.",
+   "why_it_matters": "It suits offline help on a laptop, where memory matters more than the best score.",
+   "scale_note": "All results come from the makers. The claim that it beats a 24B model rests on their average of 66.0 against 65.1, which is a small gap.",
+   "next_step": "Compare it with Qwen3.5-4B and Gemma 4 E4B on your own tasks, at the same compressed size, before choosing.",
+   "scores": {
+    "impact": 2,
+    "evidence": 2,
+    "novelty": 2,
+    "fit": 2
+   },
+   "sources": [
+    {
+     "url": "https://huggingface.co/SimeronAI/Marlin-4B",
+     "label": "Marlin-4B model page",
+     "opened_via": "script"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/simeronAI/marlin/main/README.md",
+     "label": "Marlin README",
+     "opened_via": "script"
+    }
+   ]
+  }
+ ],
+ "followups": [],
+ "status": "complete",
+ "dropped": 0,
+ "generated_at": "2026-12-29T23:35:02+00:00",
+ "sources_total": 57,
+ "failures": []
+}

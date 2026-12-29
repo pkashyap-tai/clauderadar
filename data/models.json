@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "note": "A starting shortlist, not a benchmark of our own. Several scores come from a vendor comparing itself with rivals, so test on your own work.",
  "groups": [
   {
@@ -227,6 +227,22 @@
      "evidence_url": "https://huggingface.co/neuphonic/neutts-mini-1",
      "open_weights": true,
      "changed": "2026-12-29"
+    },
+    {
+     "model": "Marlin-4B",
+     "maker": "Simeron Technologies",
+     "why": "2.6 GB laptop model built on Qwen3.5-4B, 256K context, Apache 2.0. Scores and speed are from its makers.",
+     "evidence_url": "https://huggingface.co/SimeronAI/Marlin-4B",
+     "open_weights": true,
+     "changed": "2026-12-30"
+    },
+    {
+     "model": "DT-OCR-1.0",
+     "maker": "Ant Digital Technologies",
+     "why": "0.8B model that reads text, tables and formulas in English and Chinese documents. Apache 2.0. Its maker reports 97.83 on OmniDocBench v1.6.",
+     "evidence_url": "https://huggingface.co/inclusionAI/DT-OCR-1.0/raw/main/README.md",
+     "open_weights": true,
+     "changed": "2026-12-30"
     }
    ]
   },

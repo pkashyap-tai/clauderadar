@@ -1,0 +1,478 @@
+{
+ "https://huggingface.co/api/daily_papers?limit=40": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "55ea75d82d01108e"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.MA": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f55e0448b1f8b215"
+ },
+ "https://pypi.org/rss/project/vllm/releases.xml": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a16aaa28321c4de3"
+ },
+ "https://hacker-news.firebaseio.com/v0/beststories.json": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f4858d6158aded85"
+ },
+ "https://openai.com/news/rss.xml": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "9c8fdeb7165f19a9"
+ },
+ "https://blog.github.com/feed/": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "798b6f858e9d4b79"
+ },
+ "https://aws.amazon.com/security/security-bulletins/rss/feed/": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a025b19a6fce128d"
+ },
+ "https://www.microsoft.com/releasecommunications/api/v2/azure/rss": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "4a3347fa2f766ade"
+ },
+ "https://kubernetes.io/feed.xml": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "b5da68ac708f1ac7"
+ },
+ "https://www.cncf.io/feed/": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "e33a69e56054eee6"
+ },
+ "https://docs.cloud.google.com/feeds/kubernetes-engine-release-notes.xml": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "d5a05901d4522751"
+ },
+ "https://cloudblog.withgoogle.com/rss/": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "034e95fbb33154f9"
+ },
+ "https://azure.microsoft.com/en-us/blog/feed/": {
+  "at": "2026-12-29T23:30:47+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "31a7e583260baf77"
+ },
+ "https://pypi.org/rss/project/langgraph/releases.xml": {
+  "at": "2026-12-29T23:30:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "d141a9a2d5b8ac2e"
+ },
+ "https://huggingface.co/api/models?sort=trendingScore&limit=20": {
+  "at": "2026-12-29T23:30:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "45d82fde6a1a5cf1"
+ },
+ "https://aws.amazon.com/blogs/architecture/feed/": {
+  "at": "2026-12-29T23:30:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "23396838d8dcdb73"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.SE": {
+  "at": "2026-12-29T23:30:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "ba1d485950653e1e"
+ },
+ "https://devblogs.microsoft.com/foundry/feed/": {
+  "at": "2026-12-29T23:30:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7ab5727a6b742590"
+ },
+ "https://docs.cloud.google.com/feeds/gcp-release-notes.xml": {
+  "at": "2026-12-29T23:30:48+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a6693bb92ea669d6"
+ },
+ "https://docs.aws.amazon.com/eks/latest/userguide/doc-history.rss": {
+  "at": "2026-12-29T23:30:49+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "56820869b19ee16f"
+ },
+ "https://pypi.org/rss/project/mcp/releases.xml": {
+  "at": "2026-12-29T23:30:49+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "e3e126486a7d787d"
+ },
+ "https://huggingface.co/blog/feed.xml": {
+  "at": "2026-12-29T23:30:49+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "709423aabb8182fe"
+ },
+ "https://aws.amazon.com/blogs/machine-learning/feed/": {
+  "at": "2026-12-29T23:30:49+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f423b7d798abc74b"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.CR+AND+all:LLM": {
+  "at": "2026-12-29T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "08ae9987fd715b2c"
+ },
+ "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug.rss": {
+  "at": "2026-12-29T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "d470dbc3ae1ecb42"
+ },
+ "https://pypi.org/rss/project/a2a-sdk/releases.xml": {
+  "at": "2026-12-29T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "ed13bfcc764b8619"
+ },
+ "https://huggingface.co/api/models?pipeline_tag=text-generation&num_parameters=min:0,max:9B&sort=trendingScore&limit=40": {
+  "at": "2026-12-29T23:30:50+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "340dcd8b7d5254ce"
+ },
+ "https://aws.amazon.com/about-aws/whats-new/recent/feed/": {
+  "at": "2026-12-29T23:30:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "deb93a90fc18a566"
+ },
+ "https://export.arxiv.org/api/query?sortBy=submittedDate&sortOrder=descending&max_results=15&search_query=cat:cs.DC+AND+all:LLM": {
+  "at": "2026-12-29T23:30:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "098184cd1d16bdc3"
+ },
+ "https://pypi.org/rss/project/anthropic/releases.xml": {
+  "at": "2026-12-29T23:30:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "771b7b85456f80aa"
+ },
+ "https://huggingface.co/api/models?pipeline_tag=image-text-to-text&num_parameters=min:0,max:9B&sort=trendingScore&limit=40": {
+  "at": "2026-12-29T23:30:51+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "e05e00a96db3778d"
+ },
+ "https://aws.amazon.com/blogs/containers/feed/": {
+  "at": "2026-12-29T23:30:52+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c2433f03e51fec6c"
+ },
+ "https://pypi.org/rss/project/openai/releases.xml": {
+  "at": "2026-12-29T23:30:52+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "2a7f5f6214c88821"
+ },
+ "https://huggingface.co/api/models?author=sarvamai&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-29T23:30:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "38ea8732be10ba71"
+ },
+ "https://aws.amazon.com/blogs/compute/feed/": {
+  "at": "2026-12-29T23:30:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "c77260ad4ee6469d"
+ },
+ "https://pypi.org/rss/project/openai-agents/releases.xml": {
+  "at": "2026-12-29T23:30:53+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "efd372c28df463d7"
+ },
+ "https://huggingface.co/api/models?author=bharatgenai&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-29T23:30:54+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "ff00c47acb5409f6"
+ },
+ "https://aws.amazon.com/blogs/database/feed/": {
+  "at": "2026-12-29T23:30:54+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "82bc8902a0d439a6"
+ },
+ "https://pypi.org/rss/project/pydantic-ai/releases.xml": {
+  "at": "2026-12-29T23:30:54+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "917e543071bda456"
+ },
+ "https://huggingface.co/api/models?author=soketlabs&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-29T23:30:55+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "638bf74f71aba334"
+ },
+ "https://aws.amazon.com/blogs/security/feed/": {
+  "at": "2026-12-29T23:30:55+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "ab067e2ebd55caf8"
+ },
+ "https://pypi.org/rss/project/transformers/releases.xml": {
+  "at": "2026-12-29T23:30:55+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a13af5cbbba29d5b"
+ },
+ "https://huggingface.co/api/models?author=ai4bharat&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-29T23:30:58+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "687efdf07ddb74ef"
+ },
+ "https://pypi.org/rss/project/ray/releases.xml": {
+  "at": "2026-12-29T23:30:56+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "2bdd8fb0fa669732"
+ },
+ "https://pypi.org/rss/project/fastapi/releases.xml": {
+  "at": "2026-12-29T23:30:57+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "5728fb34dd566728"
+ },
+ "https://pypi.org/rss/project/opentelemetry-sdk/releases.xml": {
+  "at": "2026-12-29T23:30:59+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "a8c2f48c9a8f9791"
+ },
+ "https://huggingface.co/api/models?author=krutrim-ai-labs&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-29T23:30:59+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "51fa82233d9191e2"
+ },
+ "https://pypi.org/rss/project/kserve/releases.xml": {
+  "at": "2026-12-29T23:31:00+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "4df4c64cd56f5a5c"
+ },
+ "https://huggingface.co/api/models?author=CoRover&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-29T23:31:00+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "3b88ff9f070c0371"
+ },
+ "https://pypi.org/rss/project/sglang/releases.xml": {
+  "at": "2026-12-29T23:31:01+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "bbba6b97c6405c85"
+ },
+ "https://huggingface.co/api/models?author=gnani-ai&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-29T23:31:01+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "4725d2617ed4f657"
+ },
+ "https://pypi.org/rss/project/lmcache/releases.xml": {
+  "at": "2026-12-29T23:31:02+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "17c054b2145fa5b2"
+ },
+ "https://huggingface.co/api/models?author=FractalAIResearch&sort=createdAt&direction=-1&limit=6": {
+  "at": "2026-12-29T23:31:02+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "3498f84ec204c40e"
+ },
+ "https://pypi.org/rss/project/google-adk/releases.xml": {
+  "at": "2026-12-29T23:31:03+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f781a2e9acbaec85"
+ },
+ "https://pypi.org/rss/project/agent-framework/releases.xml": {
+  "at": "2026-12-29T23:31:04+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "67a4b812ab256804"
+ },
+ "https://pypi.org/rss/project/strands-agents/releases.xml": {
+  "at": "2026-12-29T23:31:05+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "1abf4d2f3f681c3b"
+ },
+ "https://pypi.org/rss/project/bedrock-agentcore/releases.xml": {
+  "at": "2026-12-29T23:31:06+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "11c8007cc4c44df8"
+ },
+ "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/": {
+  "at": "2026-12-29T23:31:27+00:00",
+  "ok": false,
+  "error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ },
+ "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude": {
+  "at": "2026-12-29T23:31:28+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "ebee2a6f3639f655"
+ },
+ "https://wakefield.co/research/glibc-local-privilege-escalation": {
+  "at": "2026-12-29T23:31:28+00:00",
+  "ok": false,
+  "error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ },
+ "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/": {
+  "at": "2026-12-29T23:31:29+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "6ba720d2bbaf307b"
+ },
+ "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/": {
+  "at": "2026-12-29T23:31:29+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "87d3e86fa966f481"
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/": {
+  "at": "2026-12-29T23:31:29+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "bea595a193ca5950"
+ },
+ "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/": {
+  "at": "2026-12-29T23:31:29+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "b446923f08c691e4"
+ },
+ "https://docs.cloud.google.com/release-notes#December_28_2026": {
+  "at": "2026-12-29T23:31:29+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "6820d42ced111b1f"
+ },
+ "https://raw.githubusercontent.com/simeronAI/marlin/main/README.md": {
+  "at": "2026-12-29T23:31:32+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "dd6eb82842e5b3cb"
+ },
+ "https://arxiv.org/abs/2612.45137": {
+  "at": "2026-12-29T23:31:32+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "f2523ef52a8c2ff0"
+ },
+ "https://arxiv.org/abs/2612.44916": {
+  "at": "2026-12-29T23:31:32+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "69d4334b7ee90545"
+ },
+ "https://arxiv.org/abs/2612.45306": {
+  "at": "2026-12-29T23:31:32+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "e763aaab7d680a26"
+ },
+ "https://arxiv.org/abs/2612.45073": {
+  "at": "2026-12-29T23:31:32+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "7a74b4674cc8ca85"
+ },
+ "https://arxiv.org/abs/2612.44815": {
+  "at": "2026-12-29T23:31:32+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "108d1b1e8dcc7f3c"
+ },
+ "https://arxiv.org/abs/2612.45209": {
+  "at": "2026-12-29T23:31:32+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "16c1b67cb4f9fdcb"
+ },
+ "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/": {
+  "at": "2026-12-29T23:31:32+00:00",
+  "ok": false,
+  "error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ },
+ "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/136xxx/CVE-2026-136270.json": {
+  "at": "2026-12-29T23:33:06+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "292b16509e6a7ed3"
+ },
+ "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111497.json": {
+  "at": "2026-12-29T23:33:07+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "4083cba714cb05dd"
+ },
+ "https://ubuntu.com/security/CVE-2026-136270": {
+  "at": "2026-12-29T23:33:07+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "bda2b64e19bcabc4"
+ },
+ "https://huggingface.co/SimeronAI/Marlin-4B": {
+  "at": "2026-12-29T23:33:08+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "b5990e833f6ca31b"
+ },
+ "https://raw.githubusercontent.com/MicrosoftDocs/azure-ai-docs/main/articles/foundry/openai/concepts/model-retirements.md": {
+  "at": "2026-12-29T23:33:08+00:00",
+  "ok": false,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "https://raw.githubusercontent.com/Azure/AKS/master/CHANGELOG.md": {
+  "at": "2026-12-29T23:33:08+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "815553d288bb6fc2"
+ },
+ "https://huggingface.co/inclusionAI/DT-OCR-1.0/raw/main/README.md": {
+  "at": "2026-12-29T23:33:09+00:00",
+  "ok": true,
+  "status": 200,
+  "sha256": "721bbc68f6593143"
+ }
+}
