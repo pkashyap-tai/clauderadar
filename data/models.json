@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2027-01-02",
  "note": "A starting shortlist, not a benchmark of our own. Several scores come from a vendor comparing itself with rivals, so test on your own work.",
  "groups": [
   {
@@ -157,6 +157,14 @@
      "evidence_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md",
      "open_weights": true,
      "changed": "2026-12-28"
+    },
+    {
+     "model": "MiniCPM-o 5.5",
+     "maker": "OpenBMB",
+     "why": "35B model with about 3B active, Apache 2.0, for live voice and video agents that call tools. English and Chinese. Scores are from its makers.",
+     "evidence_url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+     "open_weights": true,
+     "changed": "2027-01-02"
     }
    ]
   },
